@@ -510,6 +510,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/24/278c742e-e014-480c-961d-0e9570c0e583_1121944.JPG",
       veg: "options",
       rating: null,
       price: null,
@@ -545,6 +546,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/zrf56ae3jgjt9qpvh7je",
       veg: "pure",
       rating: {
         value: 4,
@@ -583,6 +585,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/8/27/06ecb709-a81d-47f9-87ed-0a0239a10125_1431290.jpg",
       veg: "options",
       rating: {
         value: 4.6,
@@ -622,6 +625,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.8,
@@ -658,6 +662,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.7,
@@ -699,6 +704,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/3/7ecf230d-2c03-498a-8ecd-eda4a3ef2f69_837591.JPG",
       veg: "options",
       rating: {
         value: 4.1,
@@ -737,6 +743,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.5,
@@ -777,6 +784,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/9/26/993a0afa-aa71-4133-967d-207aafc95413_315510.jpg",
       veg: "pure",
       rating: {
         value: 4.4,
@@ -813,6 +821,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/6/19/10ca7c1a-e539-4b5a-9028-bbef2165974b_1393000.JPG",
       veg: "options",
       rating: null,
       price: null,
@@ -848,6 +857,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/12/8/76415cda-2e00-404f-a1b3-baee9d96c6f1_383437.JPG",
       veg: "options",
       rating: null,
       price: null,
@@ -882,6 +892,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/ymiu9cp97z3tow0kknlv",
       veg: "both",
       rating: {
         value: 3.5,
@@ -920,6 +931,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/9/19/ed8a54b2-df36-4d0b-817c-204a6e78d564_1201186.JPG",
       veg: "both",
       rating: {
         value: 4.6,
@@ -959,6 +971,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "both",
       rating: {
         value: 4,
@@ -998,6 +1011,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4,
@@ -1037,6 +1051,7 @@ var places_default = {
       light: false,
       swiggyHere: "no",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.5,
@@ -1076,6 +1091,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/9a8b62ab2df4b87716737966e46e5ad8",
       veg: "both",
       rating: {
         value: 4.2,
@@ -1115,6 +1131,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "both",
       rating: {
         value: 4.1,
@@ -1153,6 +1170,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 3.8,
@@ -1194,6 +1212,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.4,
@@ -1232,6 +1251,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: null,
       price: null,
@@ -1266,6 +1286,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/c2850076a34df7d0c4845dfc6cb24cf4",
       veg: "options",
       rating: null,
       price: null,
@@ -1301,6 +1322,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/7/28/a79a1d6a-78f2-44e0-aebc-7cda24f4b983_1271502.jpg",
       veg: "options",
       rating: {
         value: 4.6,
@@ -1339,6 +1361,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/662ac1b8ddc2b220e9b25634bd8377ca",
       veg: "options",
       rating: {
         value: 4.1,
@@ -1378,6 +1401,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/9/3/7207908c-30a7-4a63-92f4-cd19acee8755_854584.jpg",
       veg: "options",
       rating: {
         value: 4.5,
@@ -1417,6 +1441,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/1/21/89cda866-88f1-44d8-859b-33fbf9f527cd_541933.JPG",
       veg: "pure",
       rating: {
         value: 2.3,
@@ -1456,6 +1481,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: null,
       price: null,
@@ -1491,6 +1517,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.1,
@@ -1530,6 +1557,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/6/21/3dc362f4-b427-4929-bbd6-bb37162b5622_904090.ss.jpg",
       veg: "options",
       rating: null,
       price: "Under \u20B9200 per person",
@@ -1567,6 +1595,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/4/23/a2e074a4-702f-4caa-aa8c-b59716e78de0_112603.JPG",
       veg: "pure",
       rating: {
         value: 3.9,
@@ -1607,6 +1636,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/pf1wtqvhveardvtepbte",
       veg: "pure",
       rating: {
         value: 4.2,
@@ -1647,6 +1677,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/egslhjcyb9wto9dbze7m",
       veg: "options",
       rating: {
         value: 4.4,
@@ -1686,6 +1717,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/aba45375462798eb6c7727b639f893db",
       veg: "options",
       rating: null,
       price: null,
@@ -1720,6 +1752,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/26/2c8c0ac2-142a-4fc7-b2e5-4d5ee07aa345_383435.jpg",
       veg: "options",
       rating: {
         value: 2.8,
@@ -1760,6 +1793,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.1,
@@ -1797,6 +1831,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.5,
@@ -1836,6 +1871,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/a36140e031f305c283af673d9a59e2be",
       veg: "options",
       rating: {
         value: 4.5,
@@ -1877,6 +1913,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/23/ec3a13f1-17c1-4d93-9297-e7612ae165bc_1240731.jpg",
       veg: "pure",
       rating: {
         value: 4.7,
@@ -1917,6 +1954,7 @@ var places_default = {
       light: true,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/7/10/be9ec52f-3dfa-4e4d-b149-801a4bf295cc_1142228.jpg",
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1957,6 +1995,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1997,6 +2036,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.3,
@@ -2037,6 +2077,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.2,
@@ -2076,6 +2117,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "pure",
       rating: {
         value: 4.1,
@@ -2116,6 +2158,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/4/15/e79470b4-c4c9-433e-870b-f141aac70ea0_1364381.jpg",
       veg: "pure",
       rating: {
         value: 4.5,
@@ -2156,6 +2199,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/cgqxbmjfubvg4vkjejli",
       veg: "pure",
       rating: {
         value: 4.3,
@@ -2194,6 +2238,7 @@ var places_default = {
       light: true,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.8,
@@ -2234,6 +2279,7 @@ var places_default = {
       light: false,
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
+      swiggyImage: null,
       veg: "options",
       rating: {
         value: 4.8,
@@ -2274,6 +2320,7 @@ var places_default = {
       light: false,
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
+      swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/11/25/75427f09-f0e3-49d5-9fb2-704b127ecce4_687781.jpg",
       veg: "both",
       rating: {
         value: 4.7,

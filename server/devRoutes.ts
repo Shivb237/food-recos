@@ -195,7 +195,7 @@ const routes: Record<string, Route> = {
     const priceBand = bandFor(mealPrice);
     const candidate = {
       id, name: String(p.name ?? "").trim(), searchName: String(p.searchName || p.name || "").trim(), placesQuery: null,
-      section: p.section, cuisine: p.cuisine?.trim() || null, moods: Array.isArray(p.moods) ? p.moods : [], slots: Array.isArray(p.slots) ? p.slots : [], light: !!p.light, swiggyHere: "unsure", swiggyChecked: null, veg: p.veg,
+      section: p.section, cuisine: p.cuisine?.trim() || null, moods: Array.isArray(p.moods) ? p.moods : [], slots: Array.isArray(p.slots) ? p.slots : [], light: !!p.light, swiggyHere: "unsure", swiggyChecked: null, swiggyImage: null, veg: p.veg,
       rating: p.rating ?? null, price: p.price?.trim() || null,
       priceTier: priceBand ? BAND_TIER[priceBand] : null, mealPrice, priceBand,
       priceSource: mealPrice ? p.priceSource?.trim() || null : null, priceConfidence: mealPrice ? p.priceConfidence ?? null : null,

@@ -22,7 +22,8 @@ function photoSlugs(): Plugin {
     load(resolved) {
       if (resolved !== `\0${id}`) return;
       const { places } = JSON.parse(readFileSync("data/place-ids.json", "utf8")) as { places: Record<string, { approved: boolean }> };
-      return `export default ${JSON.stringify(Object.keys(places).filter((slug) => places[slug]!.approved))};`;
+      const picks = JSON.parse(readFileSync("data/photo-picks.json", "utf8")) as Record<string, number[]>;
+      return `export default ${JSON.stringify(Object.keys(places).filter((slug) => places[slug]!.approved))};\nexport const picked = ${JSON.stringify(Object.keys(picks))};`;
     },
   };
 }

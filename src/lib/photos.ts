@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Place } from "../../shared/types";
-import { hasGoogleListing } from "./coverage";
+import { hasGoogleListing, hasManualPick } from "./coverage";
 
 export interface PlacePhoto {
   uri: string;
@@ -66,27 +66,43 @@ const SKELETON_MS = 4500;
 
 export interface PhotoResult { state: PhotoState; /** Ask again, skipping caches: the current image link stopped working. */ refresh: () => void }
 
-/** Owner photo if the place has one, else Google's (when it has a checked listing and `enabled`), else nothing. */
+/**
+ * Which photo to show, best first:
+ *  1. the owner's own photo;
+ *  2. a card with no hand-picked Google photo uses Swiggy's thumbnail straight away (no Google request at all);
+ *  3. otherwise Google's (hand-picked ones first), with Swiggy's thumbnail as the fallback when Google is slow or fails,
+ *     and added to the end of the gallery;
+ *  4. otherwise nothing, and the generated card is shown.
+ */
 export function usePlacePhotos(place: Place, n: number, w: number, enabled: boolean): PhotoResult {
+  const swiggy: PlacePhoto | null = place.swiggyImage ? { uri: place.swiggyImage, author: "Swiggy", authorUri: null } : null;
+  const swiggyFirst = !!swiggy && !hasManualPick(place.id);
+  const fallback = (): PhotoState => (swiggy ? { status: "ready", photos: [swiggy] } : { status: "none" });
   const initial = (): PhotoState =>
-    place.photo ? { status: "ready", photos: [{ uri: place.photo, author: "", authorUri: null }] } : hasGoogleListing(place.id) ? { status: "loading" } : { status: "none" };
+    place.photo
+      ? { status: "ready", photos: [{ uri: place.photo, author: "", authorUri: null }] }
+      : swiggyFirst
+        ? fallback()
+        : hasGoogleListing(place.id)
+          ? { status: "loading" }
+          : fallback();
   const [state, setState] = useState<PhotoState>(initial);
   const [bump, setBump] = useState(0);
   const freshNext = useRef(false);
 
   useEffect(() => {
     setState(initial());
-    if (place.photo || !hasGoogleListing(place.id) || !enabled) return;
+    if (place.photo || (swiggyFirst && n === 1) || !hasGoogleListing(place.id) || !enabled) return;
     let live = true;
     let retry: ReturnType<typeof setTimeout> | undefined;
-    const slow = setTimeout(() => live && setState((s) => (s.status === "loading" ? { status: "none" } : s)), SKELETON_MS);
+    const slow = setTimeout(() => live && setState((s) => (s.status === "loading" ? fallback() : s)), SKELETON_MS);
     const attempt = (i: number) => {
       const fresh = freshNext.current;
       freshNext.current = false;
       loadPhotos(place.id, n, w, fresh).then((photos) => {
         if (!live) return;
-        if (photos.length) return setState({ status: "ready", photos });
-        setState({ status: "none" });
+        if (photos.length) return setState({ status: "ready", photos: !swiggy || n === 1 ? photos : swiggyFirst ? [swiggy, ...photos] : [...photos, swiggy] });
+        setState(fallback());
         if (i < RETRY_MS.length) retry = setTimeout(() => live && attempt(i + 1), RETRY_MS[i]);
       });
     };
@@ -96,7 +112,7 @@ export function usePlacePhotos(place: Place, n: number, w: number, enabled: bool
       clearTimeout(slow);
       clearTimeout(retry);
     };
-  }, [place.id, place.photo, n, w, enabled, bump]);
+  }, [place.id, place.photo, place.swiggyImage, n, w, enabled, bump]);
 
   return { state, refresh: () => { freshNext.current = true; setBump((b) => b + 1); } };
 }

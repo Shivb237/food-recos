@@ -49,6 +49,8 @@ export interface Place {
   swiggyHere: "yes" | "no" | "unsure";
   /** Date of that check, YYYY-MM-DD, or null if never checked. */
   swiggyChecked: string | null;
+  /** Swiggy's own thumbnail for this restaurant, from its API. Shown as a fallback, and first when there is no hand-picked Google photo. */
+  swiggyImage: string | null;
   veg: VegKind;
   rating: Rating | null;
   /** Dining-out price as found on Google/Swiggy/EazyDiner, e.g. "₹400–600 per person". Not the ordering price. */
