@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { Mood, Place } from "../shared/types";
+import { SLOTS, type Mood, type Place, type Slot } from "../shared/types";
 import { moods, places, placeById, sectionById, sections } from "./data";
 import { StickerDefs } from "./cards/stickers";
 import { Hero, PickCard } from "./components/Hero";
@@ -9,6 +9,7 @@ import { PersonalRow, SectionBlock } from "./components/Blocks";
 import { PlaceDetail, RollingView, SheetShell } from "./components/Sheet";
 import { burstAt, reducedMotion } from "./lib/fx";
 import { pickRandom } from "./lib/pick";
+import { SLOT_LABEL, slotAt } from "./lib/slot";
 import { BANDS, BAND_LABEL, type PriceBand } from "../shared/price";
 import { type HistoryState, type Route, useLocationState } from "./lib/router";
 import { buildIndex, searchPlaces } from "./lib/search";
@@ -47,7 +48,9 @@ export function App() {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [pick, setPick] = useState<PickState | null>(null);
   const [pickBand, setPickBand] = useState<PriceBand | null>(null);
-  const homePool = places.filter((p) => !p.closed && (!pickBand || p.priceBand === pickBand));
+  const [pickSlot, setPickSlot] = useState<Slot | null>(() => slotAt(new Date().getHours()));
+  const [pickLight, setPickLight] = useState(false);
+  const homePool = places.filter((p) => !p.closed && (!pickBand || p.priceBand === pickBand) && (!pickSlot || p.slots.includes(pickSlot)) && (!pickLight || p.light));
 
   const place = loc.place ? placeById.get(loc.place) ?? null : null;
   const sheetOpen = !!place || !!pick?.rolling;
@@ -185,13 +188,20 @@ export function App() {
                 <section class="block" aria-labelledby="moods-h">
                   <header class="phead"><div><h2 id="moods-h">What are you craving?</h2></div></header>
                   <MoodTiles moods={moods} counts={moodCounts} onPick={(m: Mood) => navigate({ view: "mood", id: m.id })} />
+                  <div class="chips pick-chips pick-first" role="group" aria-label="When are you eating?">
+                    <button class="chip" type="button" aria-pressed={pickSlot === null} onClick={() => setPickSlot(null)}>Any time</button>
+                    {SLOTS.map((s) => (
+                      <button key={s} class="chip" type="button" aria-pressed={pickSlot === s} onClick={() => setPickSlot(pickSlot === s ? null : s)}>{SLOT_LABEL[s]}</button>
+                    ))}
+                    <button class="chip" type="button" aria-pressed={pickLight} onClick={() => setPickLight(!pickLight)}>Keep it light</button>
+                  </div>
                   <div class="chips pick-chips" role="group" aria-label="Budget for the pick">
                     <button class="chip" type="button" aria-pressed={pickBand === null} onClick={() => setPickBand(null)}>Any price</button>
                     {BANDS.map((b) => (
                       <button key={b} class="chip" type="button" aria-pressed={pickBand === b} onClick={() => setPickBand(pickBand === b ? null : b)}>{BAND_LABEL[b]}</button>
                     ))}
                   </div>
-                  <PickCard onPick={() => runPick(homePool, true)} hint={pickBand ? `One of ${homePool.length} ${BAND_LABEL[pickBand].toLowerCase()} places` : undefined} />
+                  <PickCard onPick={() => runPick(homePool, true)} hint={homePool.length ? `One of ${homePool.length} that suit${homePool.length === 1 ? "s" : ""} you` : "Nothing matches. Loosen a filter."} />
                 </section>
                 {social.status === "ready" && lovedPlaces.length > 0 && <PersonalRow title="Most loved" sub="What people here are liking." places={lovedPlaces} onOpen={openPlace} />}
                 {social.status === "ready" && <SayingFeed items={social.recent} onOpen={openPlace} />}

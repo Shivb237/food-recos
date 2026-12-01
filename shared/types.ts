@@ -1,6 +1,10 @@
 export const SECTION_IDS = ["best", "new", "premium", "mid", "healthy", "budget", "special"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
+/** When a place suits being ordered from. Judged from the kind of food, not from opening hours. */
+export const SLOTS = ["breakfast", "lunch", "snack", "dinner"] as const;
+export type Slot = (typeof SLOTS)[number];
+
 export type PriceBand = "budget" | "mid" | "premium";
 
 export const VEG_KINDS = ["pure", "both", "options"] as const;
@@ -37,6 +41,10 @@ export interface Place {
   section: SectionId;
   cuisine: string | null;
   moods: string[];
+  /** Times of day this food suits. */
+  slots: Slot[];
+  /** A lighter pick (salads, khichdi, tiffins, millets). Our judgement of the food, never a health claim. */
+  light: boolean;
   veg: VegKind;
   rating: Rating | null;
   /** Dining-out price as found on Google/Swiggy/EazyDiner, e.g. "₹400–600 per person". Not the ordering price. */

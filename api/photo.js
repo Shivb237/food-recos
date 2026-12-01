@@ -503,6 +503,11 @@ var places_default = {
       moods: [
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: null,
       price: null,
@@ -531,6 +536,11 @@ var places_default = {
         "thali",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4,
@@ -562,6 +572,11 @@ var places_default = {
       moods: [
         "snack"
       ],
+      slots: [
+        "breakfast",
+        "snack"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.6,
@@ -594,6 +609,11 @@ var places_default = {
         "homestyle",
         "cheap"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.8,
@@ -623,6 +643,11 @@ var places_default = {
       section: "best",
       cuisine: "North Indian & street food",
       moods: [],
+      slots: [
+        "snack",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.7,
@@ -656,6 +681,12 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: {
         value: 4.1,
@@ -687,6 +718,11 @@ var places_default = {
       moods: [
         "punjabi"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.5,
@@ -720,6 +756,11 @@ var places_default = {
         "sweets",
         "thali"
       ],
+      slots: [
+        "snack",
+        "lunch"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.4,
@@ -749,6 +790,11 @@ var places_default = {
       section: "best",
       cuisine: null,
       moods: [],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: null,
       price: null,
@@ -777,6 +823,11 @@ var places_default = {
         "snack",
         "pizza"
       ],
+      slots: [
+        "snack",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: null,
       price: null,
@@ -804,6 +855,11 @@ var places_default = {
       moods: [
         "biryani"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 3.5,
@@ -835,6 +891,11 @@ var places_default = {
       moods: [
         "biryani"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 4.6,
@@ -867,6 +928,11 @@ var places_default = {
         "biryani",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 4,
@@ -899,6 +965,11 @@ var places_default = {
         "treat",
         "punjabi"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4,
@@ -931,6 +1002,11 @@ var places_default = {
         "punjabi",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.5,
@@ -963,6 +1039,11 @@ var places_default = {
         "punjabi",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 4.2,
@@ -995,6 +1076,11 @@ var places_default = {
         "punjabi",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 4.1,
@@ -1026,6 +1112,11 @@ var places_default = {
       moods: [
         "punjabi"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 3.8,
@@ -1059,6 +1150,12 @@ var places_default = {
         "snack",
         "sweets"
       ],
+      slots: [
+        "lunch",
+        "snack",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.4,
@@ -1090,6 +1187,11 @@ var places_default = {
       moods: [
         "clean"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: null,
       price: null,
@@ -1117,6 +1219,11 @@ var places_default = {
       moods: [
         "clean"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: null,
       price: null,
@@ -1145,6 +1252,11 @@ var places_default = {
         "clean",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: {
         value: 4.6,
@@ -1176,6 +1288,11 @@ var places_default = {
       moods: [
         "clean"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: {
         value: 4.1,
@@ -1208,6 +1325,11 @@ var places_default = {
         "clean",
         "pizza"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.5,
@@ -1240,6 +1362,11 @@ var places_default = {
         "clean",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 2.3,
@@ -1272,6 +1399,11 @@ var places_default = {
         "clean",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: null,
       price: null,
@@ -1300,6 +1432,11 @@ var places_default = {
         "cheap",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.1,
@@ -1332,6 +1469,11 @@ var places_default = {
         "cheap",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: null,
       price: "Under \u20B9200 per person",
@@ -1360,6 +1502,13 @@ var places_default = {
         "cheap",
         "south"
       ],
+      slots: [
+        "breakfast",
+        "lunch",
+        "snack",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 3.9,
@@ -1393,6 +1542,11 @@ var places_default = {
         "punjabi",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.2,
@@ -1425,6 +1579,12 @@ var places_default = {
         "cheap",
         "punjabi"
       ],
+      slots: [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.4,
@@ -1457,6 +1617,11 @@ var places_default = {
         "cheap",
         "punjabi"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: null,
       price: null,
@@ -1484,6 +1649,11 @@ var places_default = {
       moods: [
         "cheap"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 2.8,
@@ -1517,6 +1687,11 @@ var places_default = {
         "snack",
         "pizza"
       ],
+      slots: [
+        "snack",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.1,
@@ -1548,6 +1723,10 @@ var places_default = {
       moods: [
         "sweets"
       ],
+      slots: [
+        "snack"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.5,
@@ -1580,6 +1759,11 @@ var places_default = {
         "cheap",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.5,
@@ -1614,6 +1798,11 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.7,
@@ -1646,6 +1835,12 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1678,6 +1873,12 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1710,6 +1911,12 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.3,
@@ -1742,6 +1949,12 @@ var places_default = {
         "south",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.2,
@@ -1773,6 +1986,12 @@ var places_default = {
       moods: [
         "south"
       ],
+      slots: [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      light: true,
       veg: "pure",
       rating: {
         value: 4.1,
@@ -1806,6 +2025,11 @@ var places_default = {
         "thali",
         "treat"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.5,
@@ -1838,6 +2062,12 @@ var places_default = {
         "punjabi",
         "cheap"
       ],
+      slots: [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "pure",
       rating: {
         value: 4.3,
@@ -1869,6 +2099,11 @@ var places_default = {
       moods: [
         "clean"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: true,
       veg: "options",
       rating: {
         value: 4.8,
@@ -1902,6 +2137,11 @@ var places_default = {
         "snack",
         "pizza"
       ],
+      slots: [
+        "snack",
+        "dinner"
+      ],
+      light: false,
       veg: "options",
       rating: {
         value: 4.8,
@@ -1935,6 +2175,11 @@ var places_default = {
         "thali",
         "homestyle"
       ],
+      slots: [
+        "lunch",
+        "dinner"
+      ],
+      light: false,
       veg: "both",
       rating: {
         value: 4.7,

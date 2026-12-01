@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SECTION_IDS, VEG_KINDS } from "./types";
+import { SECTION_IDS, SLOTS, VEG_KINDS } from "./types";
 import { BANDS, BAND_TIER, bandFor } from "./price";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug must be lowercase-with-dashes");
@@ -18,6 +18,8 @@ export const placeSchema = z.object({
   section: z.enum(SECTION_IDS),
   cuisine: z.string().min(1).nullable(),
   moods: z.array(z.string()),
+  slots: z.array(z.enum(SLOTS)),
+  light: z.boolean(),
   veg: z.enum(VEG_KINDS),
   rating: z
     .object({
@@ -63,6 +65,7 @@ export function crossCheck(file: z.infer<typeof placesFileSchema>): { errors: st
     seen.add(p.id);
     if (!sectionIds.has(p.section)) errors.push(`${p.id}: unknown section ${p.section}`);
     for (const m of p.moods) if (!moodIds.has(m)) errors.push(`${p.id}: unknown mood "${m}"`);
+    if (!p.slots.length) warnings.push(`${p.id}: no meal slots (it will never come up in "What now?")`);
     if (!p.cuisine) warnings.push(`${p.id}: no cuisine (card will say "Delivery favourite")`);
     if (p.closed && !p.flag) warnings.push(`${p.id}: closed but has no "Good to know" text`);
     // Price rules: the band is always computed from the meal price, and the ₹ glyphs follow the band.

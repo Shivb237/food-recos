@@ -106,6 +106,11 @@
       "moods": [
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -134,6 +139,11 @@
         "thali",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4,
@@ -165,6 +175,11 @@
       "moods": [
         "snack"
       ],
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.6,
@@ -197,6 +212,11 @@
         "homestyle",
         "cheap"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.8,
@@ -226,6 +246,11 @@
       "section": "best",
       "cuisine": "North Indian & street food",
       "moods": [],
+      "slots": [
+        "snack",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.7,
@@ -259,6 +284,12 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": {
         "value": 4.1,
@@ -290,6 +321,11 @@
       "moods": [
         "punjabi"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.5,
@@ -323,6 +359,11 @@
         "sweets",
         "thali"
       ],
+      "slots": [
+        "snack",
+        "lunch"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.4,
@@ -352,6 +393,11 @@
       "section": "best",
       "cuisine": null,
       "moods": [],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -380,6 +426,11 @@
         "snack",
         "pizza"
       ],
+      "slots": [
+        "snack",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -407,6 +458,11 @@
       "moods": [
         "biryani"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 3.5,
@@ -438,6 +494,11 @@
       "moods": [
         "biryani"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 4.6,
@@ -470,6 +531,11 @@
         "biryani",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 4,
@@ -502,6 +568,11 @@
         "treat",
         "punjabi"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4,
@@ -534,6 +605,11 @@
         "punjabi",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.5,
@@ -566,6 +642,11 @@
         "punjabi",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 4.2,
@@ -598,6 +679,11 @@
         "punjabi",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 4.1,
@@ -629,6 +715,11 @@
       "moods": [
         "punjabi"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 3.8,
@@ -662,6 +753,12 @@
         "snack",
         "sweets"
       ],
+      "slots": [
+        "lunch",
+        "snack",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.4,
@@ -693,6 +790,11 @@
       "moods": [
         "clean"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -720,6 +822,11 @@
       "moods": [
         "clean"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -748,6 +855,11 @@
         "clean",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": {
         "value": 4.6,
@@ -779,6 +891,11 @@
       "moods": [
         "clean"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": {
         "value": 4.1,
@@ -811,6 +928,11 @@
         "clean",
         "pizza"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.5,
@@ -843,6 +965,11 @@
         "clean",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 2.3,
@@ -875,6 +1002,11 @@
         "clean",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -903,6 +1035,11 @@
         "cheap",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.1,
@@ -935,6 +1072,11 @@
         "cheap",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": null,
       "price": "Under ₹200 per person",
@@ -963,6 +1105,13 @@
         "cheap",
         "south"
       ],
+      "slots": [
+        "breakfast",
+        "lunch",
+        "snack",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 3.9,
@@ -996,6 +1145,11 @@
         "punjabi",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.2,
@@ -1028,6 +1182,12 @@
         "cheap",
         "punjabi"
       ],
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.4,
@@ -1060,6 +1220,11 @@
         "cheap",
         "punjabi"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": null,
       "price": null,
@@ -1087,6 +1252,11 @@
       "moods": [
         "cheap"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 2.8,
@@ -1120,6 +1290,11 @@
         "snack",
         "pizza"
       ],
+      "slots": [
+        "snack",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.1,
@@ -1151,6 +1326,10 @@
       "moods": [
         "sweets"
       ],
+      "slots": [
+        "snack"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.5,
@@ -1183,6 +1362,11 @@
         "cheap",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.5,
@@ -1217,6 +1401,11 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.7,
@@ -1249,6 +1438,12 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.8,
@@ -1281,6 +1476,12 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.8,
@@ -1313,6 +1514,12 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.3,
@@ -1345,6 +1552,12 @@
         "south",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.2,
@@ -1376,6 +1589,12 @@
       "moods": [
         "south"
       ],
+      "slots": [
+        "breakfast",
+        "snack",
+        "dinner"
+      ],
+      "light": true,
       "veg": "pure",
       "rating": {
         "value": 4.1,
@@ -1409,6 +1628,11 @@
         "thali",
         "treat"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.5,
@@ -1441,6 +1665,12 @@
         "punjabi",
         "cheap"
       ],
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "pure",
       "rating": {
         "value": 4.3,
@@ -1472,6 +1702,11 @@
       "moods": [
         "clean"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": true,
       "veg": "options",
       "rating": {
         "value": 4.8,
@@ -1505,6 +1740,11 @@
         "snack",
         "pizza"
       ],
+      "slots": [
+        "snack",
+        "dinner"
+      ],
+      "light": false,
       "veg": "options",
       "rating": {
         "value": 4.8,
@@ -1538,6 +1778,11 @@
         "thali",
         "homestyle"
       ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "light": false,
       "veg": "both",
       "rating": {
         "value": 4.7,
