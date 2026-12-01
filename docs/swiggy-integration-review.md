@@ -71,6 +71,17 @@ Eight read-only calls: six `search_restaurants`, one `search_menu`, and one `get
 
 **What this means:** the live layer works for discovery with only coordinates (open now, ETA, distance, dish prices), but menus need a signed-in address, results contain ads, and matching our curated places by name must tolerate misses. The time-of-day "light dinner" idea can run directly on `search_menu` with a veg filter (for example dosa, idli, khichdi, salad), which is better than my hand-written tags for the live version.
 
+## 4c. Mapping the 47 curated places (2 Dec 2026, read-only)
+
+Full results: `data/swiggy-map-review.json` (not read by the app). Method: one `search_restaurants` call per place name from the Manikonda centre, first page only, one signed-in session.
+
+- **28 of 47 matched** a Swiggy restaurant that delivers to Manikonda (21 by exact name, 7 "likely": a near-identical name or a different spelling, worth a glance). **19 did not appear**, including Salt, Punjabi Affair, Greens & More, Biryani By Kilo, Pikadili, Norfest, ITC Aashirvaad, Rolls Mania and MOJO Pizza.
+- **One place is explicitly not deliverable here:** Amritsari Aangan (Narsingi) came back as `UNAVAILABLE - AT YOUR LOCATION`, the clearest "delivers to you" signal the API gives.
+- **Three stored links point at a different outlet than the nearest delivering one:** Millet Express (stored 355463, nearest 837591), Haldiram's (311437 vs 315510) and Box8 (435720 vs 383435, the Manikonda outlet). Not changed yet.
+- **Places we treat as odd now deliver:** Mealful Rolls (Google says closed) delivers from a Manikonda kitchen, id 383437.
+- **Statuses are a snapshot** taken before 7 am, which is why many show "closed for now". They are live values, not facts to store.
+- **Caveat:** a miss means "not in the first ten results for this name", not "does not exist". The mapping needs a second pass with address-qualified names before any link is changed.
+
 ## 5. What we can do with it (ranked by value over risk)
 
 | # | Idea | Needs Swiggy approval? | Value | Risk |

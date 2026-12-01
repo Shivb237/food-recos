@@ -1,0 +1,481 @@
+{
+  "checkedAt": "2026-12-02 (early morning IST; open/closed statuses are a snapshot)",
+  "from": "17.4049, 78.3866 (Manikonda centre)",
+  "method": "Swiggy MCP search_restaurants by place name, read-only, first page only, one signed-in session",
+  "found": 28,
+  "total": 47,
+  "places": [
+    {
+      "slug": "bihari-bowl",
+      "name": "Bihari Bowl",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1415236",
+      "swiggyName": "Bihari Bowl",
+      "area": "Hydershakote",
+      "distanceKm": 8.5,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "rajthali",
+      "name": "Rajthali",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "467848",
+      "swiggyName": "Raj Thali",
+      "area": "Jubilee Hills",
+      "distanceKm": 5.6,
+      "status": "CLOSED - FOR NOW (opens 12 noon)",
+      "confidence": "likely"
+    },
+    {
+      "slug": "chai-chakhna-company",
+      "name": "Chai Chakhna Company",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1431290",
+      "swiggyName": "Chai Chakhna Company",
+      "area": "Jubilee Hills",
+      "distanceKm": 5.6,
+      "status": "CLOSED - FOR NOW (opens 7:45 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "meal-o-clock-pure-veg",
+      "name": "Meal O Clock Pure Veg",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "pikadili",
+      "name": "Pikadili",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "millet-express",
+      "name": "Millet Express",
+      "storedSwiggyId": "355463",
+      "found": true,
+      "swiggyId": "837591",
+      "swiggyName": "Millet Express",
+      "area": "Madhapur",
+      "distanceKm": 6.6,
+      "status": "OPEN",
+      "confidence": "exact",
+      "note": "stored link points to a different outlet than the nearest delivering one"
+    },
+    {
+      "slug": "the-kulcha-kulture",
+      "name": "The Kulcha Kulture",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "haldirams",
+      "name": "Haldiram's",
+      "storedSwiggyId": "311437",
+      "found": true,
+      "swiggyId": "315510",
+      "swiggyName": "Haldiram's Restaurant",
+      "area": "Gachibowli",
+      "distanceKm": 5.7,
+      "status": "OPEN",
+      "confidence": "exact",
+      "note": "stored link points to a different outlet than the nearest delivering one"
+    },
+    {
+      "slug": "tadka-treats",
+      "name": "Tadka Treats",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1393000",
+      "swiggyName": "Tadka Treats",
+      "area": "Gachibowli",
+      "distanceKm": 5.7,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "mealful-rolls",
+      "name": "Mealful Rolls",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "383437",
+      "swiggyName": "Mealful Rolls India's Biggest Rolls",
+      "area": "Manikonda",
+      "distanceKm": 0.8,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "raju-gari-biryani",
+      "name": "Raju Gari Biryani",
+      "storedSwiggyId": "328934",
+      "found": true,
+      "swiggyId": "328934",
+      "swiggyName": "Raju Gari Biryani",
+      "area": "Manikonda",
+      "distanceKm": 0.8,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "1881-dum-house",
+      "name": "1881 Dum House: Lucknow's Legacy",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1201186",
+      "swiggyName": "1881 Dum House: Lucknow's Legacy",
+      "area": "Manikonda",
+      "distanceKm": 0.8,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "biryani-by-kilo",
+      "name": "Biryani By Kilo",
+      "storedSwiggyId": "594950",
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "salt",
+      "name": "Salt",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "amritsari-aangan",
+      "name": "Amritsari Aangan",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "70077",
+      "swiggyName": "Amritsari aangan",
+      "area": "Narsingi",
+      "distanceKm": null,
+      "status": "UNAVAILABLE - AT YOUR LOCATION",
+      "confidence": "exact"
+    },
+    {
+      "slug": "the-punjabis-swag",
+      "name": "The Punjabis Swag",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "715057",
+      "swiggyName": "The Punjabis Swag",
+      "area": "Gachibowli",
+      "distanceKm": 5.0,
+      "status": "CLOSED - FOR NOW (opens 12 noon)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "punjabi-affair",
+      "name": "Punjabi Affair",
+      "storedSwiggyId": "107089",
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "norfest-the-dhaba",
+      "name": "Norfest – The Dhaba",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "itc-aashirvaad-soul-creations",
+      "name": "ITC Aashirvaad Soul Creations",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "greens-and-more",
+      "name": "Greens & More",
+      "storedSwiggyId": "255217",
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "ath-all-things-healthy",
+      "name": "ATH – All Things Healthy",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "795082",
+      "swiggyName": "ATH - All Things Healthy!",
+      "area": "Gachibowli",
+      "distanceKm": 9.6,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "harvest-salad-co",
+      "name": "Harvest Salad Co",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1271502",
+      "swiggyName": "Harvest Salad Co",
+      "area": "Kondapur",
+      "distanceKm": 7.7,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "lo-low-carb-and-keto-foods",
+      "name": "Lo! Low Carb and Keto Foods",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "795043",
+      "swiggyName": "Lo! - Low Carb and Keto Foods",
+      "area": "Gachibowli",
+      "distanceKm": 9.6,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "california-burrito",
+      "name": "California Burrito",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "854584",
+      "swiggyName": "California Burrito",
+      "area": "Gachibowli",
+      "distanceKm": 8.2,
+      "status": "OPEN",
+      "confidence": "exact"
+    },
+    {
+      "slug": "great-indian-khichdi-by-eatfit",
+      "name": "Great Indian Khichdi by EatFit",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "541933",
+      "swiggyName": "Great Indian Khichdi by EatFit",
+      "area": "Manikonda",
+      "distanceKm": 0.5,
+      "status": "CLOSED - TEMPORARILY",
+      "confidence": "exact"
+    },
+    {
+      "slug": "home-plate-by-eatfit",
+      "name": "Home Plate by EatFit",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "sai-bihari-dhaba",
+      "name": "Sai Bihari Dhaba",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "bihari-dhaba",
+      "name": "Bihari Dhaba",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "904090",
+      "swiggyName": "Bihari dhaba",
+      "area": "Gachibowli",
+      "distanceKm": 6.0,
+      "status": "CLOSED - TEMPORARILY",
+      "confidence": "likely"
+    },
+    {
+      "slug": "udupis-upahar",
+      "name": "Udupis Upahar",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "112603",
+      "swiggyName": "Udipi's Upahar",
+      "area": "Muppas Panchavati Colony",
+      "distanceKm": 0.8,
+      "status": "CLOSED - FOR NOW (opens 7 am)",
+      "confidence": "likely"
+    },
+    {
+      "slug": "jdm-punjabi-dhaba",
+      "name": "JDM Punjabi Dhaba",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "386319",
+      "swiggyName": "JDM Punjabi Dhaba",
+      "area": "Nanakramguda",
+      "distanceKm": 7.6,
+      "status": "CLOSED - FOR NOW (opens 11:30 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "punjabi-paratha-junction",
+      "name": "Punjabi Paratha Junction",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "538311",
+      "swiggyName": "Punjabi Paratha Junction",
+      "area": "Alkapur Twp",
+      "distanceKm": 2.7,
+      "status": "CLOSED - FOR NOW (opens 8 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "balle-balle-punjabi",
+      "name": "Balle Balle Punjabi",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "717360",
+      "swiggyName": "Balle Balle Punjabi",
+      "area": "Manikonda",
+      "distanceKm": 1.0,
+      "status": "CLOSED - FOR NOW (opens 7:30 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "box8",
+      "name": "Box8",
+      "storedSwiggyId": "435720",
+      "found": true,
+      "swiggyId": "383435",
+      "swiggyName": "BOX8 Desi Meals",
+      "area": "Manikonda",
+      "distanceKm": 0.8,
+      "status": "OPEN",
+      "confidence": "exact",
+      "note": "stored link points to a different outlet than the nearest delivering one"
+    },
+    {
+      "slug": "rolls-mania",
+      "name": "Rolls Mania",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "vellanki-foods",
+      "name": "Vellanki Foods",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "manakamana-kitchen",
+      "name": "Manakamana Kitchen",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "842770",
+      "swiggyName": "Manakamana Kitchen",
+      "area": "Puppalguda",
+      "distanceKm": 2.5,
+      "status": "CLOSED - FOR NOW (opens 12 noon)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "amrutham-pure-vegetarian",
+      "name": "Amrutham Pure Vegetarian",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1240731",
+      "swiggyName": "Amrutham Pure Vegetarian",
+      "area": "Manikonda",
+      "distanceKm": 2.1,
+      "status": "CLOSED - FOR NOW (opens 7:30 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "suruchi-tiffin-room",
+      "name": "Suruchi Tiffin Room (STR)",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1142228",
+      "swiggyName": "Suruchi Tiffin Room",
+      "area": "Manikonda",
+      "distanceKm": 2.4,
+      "status": "CLOSED - FOR NOW (opens 6:30 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "sai-deeksha-tiffins-and-snacks",
+      "name": "Sai Deeksha Tiffins and Snacks",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "taara-kitchen",
+      "name": "Taara Kitchen",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "vaishnavi-tiffin-centre",
+      "name": "Vaishnavi Tiffin Centre",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "varalakshmi-tiffins",
+      "name": "Varalakshmi Tiffins",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "vedham-pure-vegetarian",
+      "name": "Vedham Pure Vegetarian",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "1364381",
+      "swiggyName": "Vedham- Vegetarian's Delight",
+      "area": "Gachibowli",
+      "distanceKm": 5.0,
+      "status": "CLOSED - FOR NOW (opens 7:30 am)",
+      "confidence": "likely"
+    },
+    {
+      "slug": "oye-punjabi",
+      "name": "Oye Punjabi",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "386274",
+      "swiggyName": "Oye Punjabi",
+      "area": "Manikonda",
+      "distanceKm": 2.5,
+      "status": "CLOSED - FOR NOW (opens 11:30 am)",
+      "confidence": "exact"
+    },
+    {
+      "slug": "protein-ka-tadka",
+      "name": "Protein Ka Tadka",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "mojo-pizza",
+      "name": "MOJO Pizza – 2X Toppings",
+      "storedSwiggyId": null,
+      "found": false,
+      "note": "no matching delivering restaurant returned for Manikonda coordinates"
+    },
+    {
+      "slug": "hoy-punjab",
+      "name": "Hoy Punjab Restaurant",
+      "storedSwiggyId": null,
+      "found": true,
+      "swiggyId": "687781",
+      "swiggyName": "Hoy Punjab",
+      "area": "Gachibowli",
+      "distanceKm": 6.0,
+      "status": "CLOSED - FOR NOW (opens 12 noon)",
+      "confidence": "likely"
+    }
+  ]
+}
