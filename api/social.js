@@ -522,7 +522,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: null,
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/bihari-bowl-hydershakote-rest1415236",
       zomatoUrl: "https://www.zomato.com/hyderabad/bihari-bowl-jubilee-hills",
       photo: null,
       triedByShivang: true
@@ -599,7 +599,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=4530861782254557107",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/chai-chakhna-company-jubilee-hills-rest1431290",
       zomatoUrl: "https://www.zomato.com/hyderabad/chai-chakhna-company-jubilee-hills",
       photo: null,
       triedByShivang: true
@@ -825,7 +825,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: null,
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/tadka-treats-gachibowli-rest1393000",
       zomatoUrl: null,
       photo: null,
       triedByShivang: true
@@ -860,7 +860,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=9196648365002323060",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/mealful-rolls-indias-biggest-rolls-manikonda-rest383437",
       zomatoUrl: null,
       photo: null,
       triedByShivang: true
@@ -936,7 +936,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: null,
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/1881-dum-house-lucknows-legacy-manikonda-rest1201186",
       zomatoUrl: "https://www.zomato.com/hyderabad/1881-dum-house-lucknows-legacy-manikonda",
       photo: null,
       triedByShivang: true
@@ -1092,7 +1092,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=15317680942296326160",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/the-punjabis-swag-gachibowli-rest715057",
       zomatoUrl: "https://www.zomato.com/hyderabad/the-punjabis-swag-gachibowli",
       photo: null,
       triedByShivang: true
@@ -1278,7 +1278,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=10946573230454133684",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/ath-all-things-healthy-gachibowli-rest795082",
       zomatoUrl: "https://www.zomato.com/hyderabad/ath-all-things-healthy-manikonda",
       photo: null,
       triedByShivang: true
@@ -1317,7 +1317,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=3387839739390294001",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/harvest-salad-co-kondapur-rest1271502",
       zomatoUrl: "https://www.zomato.com/hyderabad/harvest-salad-co-manikonda",
       photo: null,
       triedByShivang: true
@@ -1355,7 +1355,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=7057350599303417417",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/lo-low-carb-and-keto-foods-gachibowli-rest795043",
       zomatoUrl: "https://www.zomato.com/hyderabad/lo-low-carb-and-keto-foods-manikonda",
       photo: null,
       triedByShivang: true
@@ -1394,7 +1394,7 @@ var places_default = {
       flag: "Not healthy by default. Pick a bowl or salad.",
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=15794485271856737040",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/california-burrito-gachibowli-rest854584",
       zomatoUrl: "https://www.zomato.com/hyderabad/california-burrito-manikonda",
       photo: null,
       triedByShivang: true
@@ -1433,7 +1433,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=4719820437888034596",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/great-indian-khichdi-by-eatfit-manikonda-rest541933",
       zomatoUrl: "https://www.zomato.com/hyderabad/great-indian-khichdi-by-eatfit-gachibowli",
       photo: null,
       triedByShivang: true
@@ -1623,7 +1623,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=2560055139824488062",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/jdm-punjabi-dhaba-nanakramguda-rest386319",
       zomatoUrl: "https://www.zomato.com/hyderabad/jdm-punjabi-dhaba-gachibowli",
       photo: null,
       triedByShivang: true
@@ -1663,7 +1663,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=10467652866577847605",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/punjabi-paratha-junction-alkapur-twp-rest538311",
       zomatoUrl: "https://www.zomato.com/hyderabad/punjabi-paratha-junction-manikonda",
       photo: null,
       triedByShivang: true
@@ -1698,7 +1698,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: null,
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/balle-balle-punjabi-manikonda-rest717360",
       zomatoUrl: "https://www.zomato.com/hyderabad/balle-balle-punjabi-manikonda",
       photo: null,
       triedByShivang: true
@@ -1852,7 +1852,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=14277877123961254943",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/manakamana-kitchen-puppalguda-rest842770",
       zomatoUrl: null,
       photo: null,
       triedByShivang: true
@@ -1893,7 +1893,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=6517507397336915590",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/amrutham-pure-vegetarian-manikonda-rest1240731",
       zomatoUrl: null,
       photo: null,
       triedByShivang: false
@@ -1933,7 +1933,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=10080069798141402735",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/suruchi-tiffin-room-manikonda-rest1142228",
       zomatoUrl: null,
       photo: null,
       triedByShivang: false
@@ -2172,7 +2172,7 @@ var places_default = {
       flag: null,
       closed: false,
       googleMapsUrl: "https://maps.google.com/maps?cid=5513013590496256984",
-      swiggyUrl: null,
+      swiggyUrl: "https://www.swiggy.com/city/hyderabad/oye-punjabi-manikonda-rest386274",
       zomatoUrl: "https://www.zomato.com/hyderabad/oye-punjabi-gachibowli",
       photo: null,
       triedByShivang: false

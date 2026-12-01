@@ -2,9 +2,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/ho
 import type { Mood, Place } from "../shared/types";
 import { moods, places, placeById, sectionById, sections } from "./data";
 import { StickerDefs } from "./cards/stickers";
-import { Hero, PickCard } from "./components/Hero";
+import { Hero } from "./components/Hero";
 import { ListView, type ListProps } from "./components/ListView";
 import { MoodTiles } from "./components/MoodTiles";
+import { NowCard } from "./components/NowCard";
 import { PersonalRow, SectionBlock } from "./components/Blocks";
 import { PlaceDetail, RollingView, SheetShell } from "./components/Sheet";
 import { burstAt, reducedMotion } from "./lib/fx";
@@ -51,6 +52,8 @@ export function App() {
   const [pickSlot, setPickSlot] = useState<PickSlot | null>(() => slotAt(new Date().getHours()));
   const [pickLight, setPickLight] = useState(false);
   const slotRow = useRef<HTMLDivElement>(null);
+  const [editing, setEditing] = useState(false);
+  const [nowIdx, setNowIdx] = useState(0);
   const homePool = places.filter((p) => !p.closed && p.swiggyHere !== "no" && (!pickBand || p.priceBand === pickBand) && (!pickSlot || suitsSlot(p, pickSlot)) && (!pickLight || p.light));
 
   const place = loc.place ? placeById.get(loc.place) ?? null : null;
@@ -162,13 +165,15 @@ export function App() {
     return () => removeEventListener("scroll", on);
   }, []);
 
-  const matches = [...homePool].sort((a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0)).slice(0, 10);
+  const matches = [...homePool].sort((a, b) => Number(b.swiggyHere === "yes") - Number(a.swiggyHere === "yes") || (b.rating?.value ?? 0) - (a.rating?.value ?? 0)).slice(0, 10);
+  const nowPlace = matches.length ? matches[nowIdx % matches.length]! : null;
+  useEffect(() => setNowIdx(0), [pickSlot, pickLight, pickBand]);
   // The chosen meal can sit off-screen in the sideways row, so bring it into view.
   useEffect(() => {
     const row = slotRow.current;
     const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (row && on) row.scrollLeft = on.offsetLeft - 20;
-  }, [pickSlot, route.view]);
+  }, [pickSlot, route.view, editing]);
   const lovedPlaces = Object.entries(social.likes).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
     .map(([id]) => placeById.get(id)).filter((p): p is Place => !!p);
   const savedPlaces = saved.map((id) => placeById.get(id)).filter((p): p is Place => !!p);
@@ -194,35 +199,33 @@ export function App() {
               <>
                 <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} />
                 <section class="block now" aria-labelledby="now-h">
-                  <header class="phead"><div><h2 id="now-h">What now?</h2></div></header>
-                  <div class="chips pick-chips" role="group" aria-label="When are you eating?" ref={slotRow}>
-                    <button class="chip" type="button" aria-pressed={pickSlot === null} onClick={() => setPickSlot(null)}>Any time</button>
-                    {PICK_SLOTS.map((s) => (
-                      <button key={s} class="chip" type="button" aria-pressed={pickSlot === s} onClick={() => setPickSlot(pickSlot === s ? null : s)}>{SLOT_LABEL[s]}</button>
-                    ))}
-                  </div>
-                  <div class="pick-options">
-                    <button class="chip" type="button" aria-pressed={pickLight} onClick={() => setPickLight(!pickLight)}>Keep it light</button>
-                    <details class="more">
-                      <summary class="chip" aria-label="Budget for the pick">{pickBand ? BAND_LABEL[pickBand] : "Any price"}</summary>
-                      <div class="chips" role="group" aria-label="Budget for the pick">
-                        <button class="chip" type="button" aria-pressed={pickBand === null} onClick={() => setPickBand(null)}>Any price</button>
+                  <header class="phead"><div><h2 id="now-h">{pickSlot === "late" ? "Late night?" : pickSlot ? `For ${SLOT_LABEL[pickSlot].toLowerCase()}` : "What now?"}</h2></div></header>
+                  {nowPlace ? (
+                    <NowCard place={nowPlace} lead={[pickLight ? "Light" : null, pickBand ? BAND_LABEL[pickBand] : null].filter((x): x is string => !!x)} onOpen={openPlace} onAnother={() => setNowIdx((i) => i + 1)} />
+                  ) : (
+                    <p class="now-empty">Nothing fits all of that. Try a different time or loosen a filter.</p>
+                  )}
+                  <button class="now-change" type="button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+                    {editing ? "Done" : "Change time, budget or lightness"}
+                  </button>
+                  {editing && (
+                    <div class="now-panel">
+                      <div class="chips" role="group" aria-label="When are you eating?" ref={slotRow}>
+                        {PICK_SLOTS.map((s) => (
+                          <button key={s} class="chip" data-slot={s} type="button" aria-pressed={pickSlot === s} onClick={() => setPickSlot(pickSlot === s ? null : s)}>{SLOT_LABEL[s]}</button>
+                        ))}
+                      </div>
+                      <div class="chips" role="group" aria-label="Budget and lightness">
+                        <button class="chip" type="button" aria-pressed={pickLight} onClick={() => setPickLight(!pickLight)}>Keep it light</button>
                         {BANDS.map((b) => (
                           <button key={b} class="chip" type="button" aria-pressed={pickBand === b} onClick={() => setPickBand(pickBand === b ? null : b)}>{BAND_LABEL[b]}</button>
                         ))}
                       </div>
-                    </details>
-                  </div>
-                  <PickCard onPick={() => runPick(homePool, true)} hint={homePool.length ? `One of ${homePool.length} that suit${homePool.length === 1 ? "s" : ""} you` : "Nothing matches. Loosen a filter."} />
+                      <button class="now-change" type="button" onClick={() => runPick(homePool, true)}>Surprise me instead</button>
+                    </div>
+                  )}
                 </section>
-                {homePool.length > 0 && (
-                  <PersonalRow
-                    title={pickSlot === "late" ? "Late night" : pickSlot ? `For ${SLOT_LABEL[pickSlot].toLowerCase()}` : "Matching picks"}
-                    sub={pickSlot === "late" ? "Many places close by 11. Check the app that it is open." : [pickLight && "light", pickBand && BAND_LABEL[pickBand].toLowerCase()].filter(Boolean).join(", ") || "Best rated first. Change the filters above."}
-                    places={matches}
-                    onOpen={openPlace}
-                  />
-                )}
+                {matches.length > 1 && <PersonalRow title="More like this" sub={pickSlot === "late" ? "Many places close by 11. Check the app that it is open." : "Best rated first."} places={matches.filter((p) => p !== nowPlace)} onOpen={openPlace} />}
                 <section class="block" aria-labelledby="moods-h">
                   <header class="phead"><div><h2 id="moods-h">What are you craving?</h2></div></header>
                   <MoodTiles moods={moods} counts={moodCounts} onPick={(m: Mood) => navigate({ view: "mood", id: m.id })} />
