@@ -15,9 +15,14 @@ Drafts for you to review and send. Nothing here was submitted. Items in **[brack
 
 ## 1. Try it today, with no approval (read-only)
 
-Swiggy's docs say developers can start on localhost without approval, and Swiggy already offers its servers as connectors in assistants such as Claude. The Food server address in the docs is `https://mcp.swiggy.com/food` (confirm on the "use in an AI client" page of the Builders docs).
+Swiggy's docs say developers can start on localhost without approval, and Swiggy already offers its servers for assistants such as Claude.
 
-1. In Claude, add it as a custom connector and sign in with your Swiggy phone number and OTP.
+1. **Claude Desktop (the only Claude route Swiggy documents).** Server addresses: Food `https://mcp.swiggy.com/food`, Dineout `https://mcp.swiggy.com/dineout`, Instamart `https://mcp.swiggy.com/im` (not `/instamart`). Keep only the Food entry. Edit `~/Library/Application Support/Claude/claude_desktop_config.json` and add:
+   ```json
+   { "mcpServers": { "swiggy-food": { "command": "npx", "args": ["mcp-remote", "https://mcp.swiggy.com/food"] } } }
+   ```
+   Restart Claude Desktop. A browser window opens for Swiggy sign-in (phone number and OTP). Swiggy's page does not describe a claude.ai web "custom connector" screen; if you prefer that, try adding the Food address there, but it is untested.
+   Sessions expire after a few days (a 401 means sign in again).
 2. **Only search. Never place an order.** The docs say the servers run against production, so an order would be real, cannot be cancelled by a tool, and has no duplicate protection.
 3. Ask things like: "restaurants near [your Manikonda latitude, longitude] that are veg and open now", "menu prices for [a restaurant]".
 4. Note down, and send me, whether results include: veg flag, open status, delivery time, price, image, and whether the places in `data/places.json` appear with a Swiggy restaurant id.
