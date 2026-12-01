@@ -20,6 +20,8 @@ export const placeSchema = z.object({
   moods: z.array(z.string()),
   slots: z.array(z.enum(SLOTS)),
   light: z.boolean(),
+  swiggyHere: z.enum(["yes", "no", "unsure"]),
+  swiggyChecked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   veg: z.enum(VEG_KINDS),
   rating: z
     .object({

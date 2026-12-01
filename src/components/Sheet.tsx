@@ -164,9 +164,14 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
       {place.flag && !place.closed && <div class="sflag"><b>Good to know</b>{place.flag}</div>}
 
       <div class="actions">
-        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener">Order on Swiggy</a>
-        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener">Order on Zomato</a>
-        {!hasRealZomato(place) && <p class="linknote">Zomato opens a search for this place.</p>}
+        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener">{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
+        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener">{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
+        {place.swiggyHere !== "yes" && place.swiggyChecked && (
+          <p class="linknote">
+            {place.swiggyHere === "no" ? "Swiggy said it does not deliver to Manikonda" : "We could not find it on Swiggy for Manikonda"} when we checked on {new Date(place.swiggyChecked).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}. Check the app before you plan on it.
+          </p>
+        )}
+        {(!place.swiggyUrl || !hasRealZomato(place)) && <p class="linknote">{[!place.swiggyUrl && "Swiggy", !hasRealZomato(place) && "Zomato"].filter(Boolean).join(" and ")} open{place.swiggyUrl && hasRealZomato(place) ? "" : !place.swiggyUrl && !hasRealZomato(place) ? "" : "s"} a search for this place.</p>}
         {onAgain && <button class="cta again" type="button" onClick={onAgain}><IconShuffle />Pick another</button>}
         <div class="subactions">
           <button

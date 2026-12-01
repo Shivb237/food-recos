@@ -218,5 +218,10 @@ h1, h2, h3 { margin: 0; }
 .pband.premium { --s: var(--s-premium); --c: var(--c-premium); }
 .pricenote { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .pick-chips { margin-top: 12px; }
-.pick-first { margin-top: 18px; }
-.pick-chips + .surprise { margin-top: 12px; }
+.pick-options { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+.pick-options .more summary { list-style: none; cursor: pointer; }
+.pick-options .more summary::-webkit-details-marker { display: none; }
+.pick-options .more summary::after { content: " \25BE"; }
+.pick-options .more[open] { flex-basis: 100%; }
+.pick-options .more .chips { margin-top: 10px; }
+.now .surprise { margin-top: 14px; }

@@ -3,7 +3,7 @@ import { IconSearch, IconShuffle } from "./Icons";
 
 const greeting = () => {
   const h = new Date().getHours();
-  return h < 11 ? "Good morning" : h < 16 ? "Good afternoon" : h < 22 ? "Good evening" : "Late-night cravings?";
+  return h < 5 || h >= 22 ? "Late-night cravings?" : h < 11 ? "Good morning" : h < 16 ? "Good afternoon" : "Good evening";
 };
 
 /** The hero Shivang loves: drifting colour blobs, greeting, big question. Unchanged in look. */
@@ -21,7 +21,7 @@ export function Hero({ onSearch, count }: { onSearch: () => void; count: number 
         <span class="hello" style={{ "--d": 0 } as Record<string, number>}>{greeting()}</span>
         <h1 style={{ "--d": 1 } as Record<string, number>}>What should you <span>order today?</span></h1>
         <p class="hero-sub" style={{ "--d": 2 } as Record<string, number>}>
-          Shivang's go-to places around Manikonda, plus a few he wants to try. {count} spots with ratings, prices and one tap to order.
+          Shivang's go-to places around Manikonda, plus a few he wants to try. {count} spots with ratings, prices and a quick way to order.
         </p>
       </section>
       <button class="searchbtn" type="button" onClick={onSearch}><IconSearch />Search a restaurant or cuisine</button>

@@ -11,6 +11,8 @@ const VEG_WORDS = {
 
 const BAND_WORDS = { budget: "budget cheap affordable", mid: "mid range midrange mid-range", premium: "premium expensive pricey fine dining" } as const;
 
+const SLOT_WORDS = { breakfast: "breakfast morning tiffin", lunch: "lunch", snack: "snack snacks evening tea", dinner: "dinner night supper" } as const;
+
 export interface SearchIndex {
   entries: { place: Place; name: string; cuisine: string; rest: string }[];
 }
@@ -24,7 +26,7 @@ export function buildIndex(places: Place[], moods: Mood[], sections: Section[]):
       name: normalise(place.name),
       cuisine: normalise(place.cuisine ?? ""),
       rest: normalise(
-        [sectionTitle.get(place.section), ...place.moods.map((m) => moodText.get(m)), VEG_WORDS[place.veg], place.note, place.priceBand ? BAND_WORDS[place.priceBand] : ""].join(" "),
+        [sectionTitle.get(place.section), ...place.moods.map((m) => moodText.get(m)), VEG_WORDS[place.veg], place.note, place.priceBand ? BAND_WORDS[place.priceBand] : "", ...place.slots.map((x) => SLOT_WORDS[x]), place.light ? "light lighter healthy" : ""].join(" "),
       ),
     })),
   };

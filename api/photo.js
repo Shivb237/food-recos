@@ -508,6 +508,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -541,6 +543,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4,
@@ -577,6 +581,8 @@ var places_default = {
         "snack"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.6,
@@ -614,6 +620,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.8,
@@ -648,6 +656,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.7,
@@ -687,6 +697,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.1,
@@ -723,6 +735,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.5,
@@ -761,6 +775,8 @@ var places_default = {
         "lunch"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.4,
@@ -795,6 +811,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -828,6 +846,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -860,6 +880,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 3.5,
@@ -896,6 +918,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 4.6,
@@ -933,6 +957,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 4,
@@ -970,6 +996,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4,
@@ -1007,6 +1035,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "no",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.5,
@@ -1044,6 +1074,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 4.2,
@@ -1081,6 +1113,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 4.1,
@@ -1117,6 +1151,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 3.8,
@@ -1156,6 +1192,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.4,
@@ -1192,6 +1230,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -1224,6 +1264,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -1257,6 +1299,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.6,
@@ -1293,6 +1337,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.1,
@@ -1330,6 +1376,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.5,
@@ -1367,6 +1415,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 2.3,
@@ -1404,6 +1454,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -1437,6 +1489,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.1,
@@ -1474,6 +1528,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: "Under \u20B9200 per person",
@@ -1509,6 +1565,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 3.9,
@@ -1547,6 +1605,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.2,
@@ -1585,6 +1645,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.4,
@@ -1622,6 +1684,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: null,
       price: null,
@@ -1654,6 +1718,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 2.8,
@@ -1692,6 +1758,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.1,
@@ -1727,6 +1795,8 @@ var places_default = {
         "snack"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.5,
@@ -1764,6 +1834,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.5,
@@ -1803,6 +1875,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.7,
@@ -1841,6 +1915,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1879,6 +1955,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.8,
@@ -1917,6 +1995,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.3,
@@ -1955,6 +2035,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.2,
@@ -1992,6 +2074,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.1,
@@ -2030,6 +2114,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.5,
@@ -2068,6 +2154,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "pure",
       rating: {
         value: 4.3,
@@ -2104,6 +2192,8 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.8,
@@ -2142,6 +2232,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "unsure",
+      swiggyChecked: "2026-12-02",
       veg: "options",
       rating: {
         value: 4.8,
@@ -2180,6 +2272,8 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      swiggyHere: "yes",
+      swiggyChecked: "2026-12-02",
       veg: "both",
       rating: {
         value: 4.7,

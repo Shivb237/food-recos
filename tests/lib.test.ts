@@ -20,6 +20,13 @@ describe("search", () => {
     expect(find("HALDIRAMS")).toEqual(["haldirams"]);
     expect(find("haldiram's")).toEqual(["haldirams"]);
   });
+  it("finds by meal time and 'light'", () => {
+    expect(find("breakfast")).toContain("vaishnavi-tiffin-centre");
+    expect(find("light").length).toBeGreaterThan(10);
+    expect(find("light")).toContain("millet-express");
+    expect(find("healthy")).toContain("greens-and-more");
+    expect(find("dinner").length).toBeGreaterThan(30);
+  });
   it("finds by cuisine and mood", () => {
     expect(find("dosa")).toContain("millet-express");
     expect(find("biryani")).toEqual(expect.arrayContaining(["raju-gari-biryani", "biryani-by-kilo", "1881-dum-house"]));
@@ -63,6 +70,10 @@ describe("pick", () => {
       const p = pickRandom(pool, "salt")!;
       expect(p.id).toBe("rajthali");
     }
+  });
+  it("never picks a place Swiggy says does not deliver to Manikonda", () => {
+    expect(byId("amritsari-aangan").swiggyHere).toBe("no");
+    for (let i = 0; i < 30; i++) expect(pickRandom([byId("amritsari-aangan"), byId("rajthali")], null)?.id).toBe("rajthali");
   });
   it("still picks when only one open place exists", () => {
     expect(pickRandom([byId("salt")], "salt")?.id).toBe("salt");

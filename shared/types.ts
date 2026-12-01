@@ -45,6 +45,10 @@ export interface Place {
   slots: Slot[];
   /** A lighter pick (salads, khichdi, tiffins, millets). Our judgement of the food, never a health claim. */
   light: boolean;
+  /** Did Swiggy list this place as delivering to Manikonda when last checked (see swiggyChecked)? "unsure" = not in the first results, not proof it is absent. */
+  swiggyHere: "yes" | "no" | "unsure";
+  /** Date of that check, YYYY-MM-DD, or null if never checked. */
+  swiggyChecked: string | null;
   veg: VegKind;
   rating: Rating | null;
   /** Dining-out price as found on Google/Swiggy/EazyDiner, e.g. "₹400–600 per person". Not the ordering price. */
