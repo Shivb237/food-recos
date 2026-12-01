@@ -161,6 +161,7 @@ export function App() {
     return () => removeEventListener("scroll", on);
   }, []);
 
+  const matches = [...homePool].sort((a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0)).slice(0, 10);
   const lovedPlaces = Object.entries(social.likes).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
     .map(([id]) => placeById.get(id)).filter((p): p is Place => !!p);
   const savedPlaces = saved.map((id) => placeById.get(id)).filter((p): p is Place => !!p);
@@ -203,6 +204,14 @@ export function App() {
                   </div>
                   <PickCard onPick={() => runPick(homePool, true)} hint={homePool.length ? `One of ${homePool.length} that suit${homePool.length === 1 ? "s" : ""} you` : "Nothing matches. Loosen a filter."} />
                 </section>
+                {homePool.length > 0 && (
+                  <PersonalRow
+                    title={pickSlot ? `For ${SLOT_LABEL[pickSlot].toLowerCase()}` : "Matching picks"}
+                    sub={[pickLight && "light", pickBand && BAND_LABEL[pickBand].toLowerCase()].filter(Boolean).join(", ") || "Best rated first. Change the filters above."}
+                    places={matches}
+                    onOpen={openPlace}
+                  />
+                )}
                 {social.status === "ready" && lovedPlaces.length > 0 && <PersonalRow title="Most loved" sub="What people here are liking." places={lovedPlaces} onOpen={openPlace} />}
                 {social.status === "ready" && <SayingFeed items={social.recent} onOpen={openPlace} />}
                 {savedPlaces.length > 0 && <PersonalRow title="Saved by you" sub="Your shortlist, on this device." places={savedPlaces} onOpen={openPlace} />}
