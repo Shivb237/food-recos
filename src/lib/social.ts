@@ -16,11 +16,13 @@ export interface SocialState {
   status: "loading" | "off" | "ready";
   likes: Record<string, number>;
   commentCounts: Record<string, number>;
+  /** How many people recently said this place is closed, not delivering or wrong. */
+  reportCounts: Record<string, number>;
   mine: string[];
   recent: RecentComment[];
 }
 
-let state: SocialState = { status: "loading", likes: {}, commentCounts: {}, mine: [], recent: [] };
+let state: SocialState = { status: "loading", likes: {}, commentCounts: {}, reportCounts: {}, mine: [], recent: [] };
 const listeners = new Set<() => void>();
 const set = (next: Partial<SocialState>) => {
   state = { ...state, ...next };
@@ -89,7 +91,7 @@ async function refreshSummary() {
     const r = await api<Omit<SocialState, "status">>("/api/social");
     if (seq !== summarySeq) return;
     if (r.status === 501 || r.status === 404) return set({ status: "off" });
-    if (r.ok) set({ status: "ready", likes: r.data.likes ?? {}, commentCounts: r.data.commentCounts ?? {}, mine: r.data.mine ?? [], recent: r.data.recent ?? [] });
+    if (r.ok) set({ status: "ready", likes: r.data.likes ?? {}, commentCounts: r.data.commentCounts ?? {}, reportCounts: r.data.reportCounts ?? {}, mine: r.data.mine ?? [], recent: r.data.recent ?? [] });
   } catch {
     /* offline: keep what we have */
   }
@@ -123,6 +125,30 @@ export async function setLike(place: string, on: boolean): Promise<void> {
     return;
   }
   void refreshSummary();
+}
+
+// ---- problem reports ----
+export type ReportKind = "closed" | "not-delivering" | "wrong-info";
+export interface PlaceReport { place: string; kind: ReportKind; t: number }
+
+export async function reportProblem(place: string, kind: ReportKind): Promise<void> {
+  const r = await api<{ already?: boolean }>("/api/social", { action: "report", place, kind }).catch(() => null);
+  if (!r?.ok) return toast(r?.status === 429 ? "Slow down a little and try again." : "Couldn't send that. Try again.");
+  toast(r.data.already ? "You have already told us about this one. Thanks." : "Thanks. We will check it.");
+  void refreshSummary();
+}
+
+/** Admin only (open /#admin=TOKEN once). */
+export async function fetchReports(): Promise<PlaceReport[]> {
+  const r = await api<{ reports?: PlaceReport[] }>("/api/social?reports=1").catch(() => null);
+  return r?.ok ? r.data.reports ?? [] : [];
+}
+
+export async function dismissReports(place: string): Promise<boolean> {
+  const r = await api("/api/social", { action: "dismiss-reports", place }).catch(() => null);
+  if (!r?.ok) return (toast("Couldn't clear those."), false);
+  void refreshSummary();
+  return true;
 }
 
 // ---- comments ----

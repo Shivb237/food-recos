@@ -2727,6 +2727,9 @@ var WRITES_PER_MINUTE = 30;
 var WRITES_PER_MINUTE_PER_IP = 90;
 var READS_PER_MINUTE_PER_IP = 90;
 var MINE_TTL_SECONDS = 180 * 86400;
+var REPORT_KINDS = ["closed", "not-delivering", "wrong-info"];
+var MAX_REPORTS = 200;
+var REPORT_COOLDOWN_SECONDS = 14 * 86400;
 var NAME_MAX = 40;
 var TEXT_MAX = 280;
 var DEVICE = /^[A-Za-z0-9_-]{16,64}$/;
@@ -2762,11 +2765,17 @@ function createSocialHandler(deps) {
     const url = new URL(req.url);
     const ip = (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
     const minute = Math.floor(now() / 6e4);
+    const admin = !!deps.adminToken && sameSecret(req.headers.get("x-admin") ?? "", deps.adminToken);
     try {
       if (req.method === "GET") {
         const readKey = `rlr:${await fingerprint(ip)}:${minute}`;
         const [reads] = await redis.pipeline([["INCR", readKey], ["EXPIRE", readKey, 90]]);
         if (Number(reads) > READS_PER_MINUTE_PER_IP) return json({ error: "slow down a little" }, 429);
+        if (url.searchParams.get("reports")) {
+          if (!admin) return json({ error: "admin only" }, 403);
+          const raw = await run(redis, "LRANGE", "reports", 0, MAX_REPORTS - 1);
+          return json({ reports: raw.map((r) => parse(r)).filter((r) => !!r).map((r) => ({ place: r.p, kind: r.k, t: r.t })) });
+        }
         const place2 = url.searchParams.get("place");
         if (place2) {
           if (!deps.validPlaces.has(place2)) return json({ error: "unknown place" }, 404);
@@ -2774,16 +2783,18 @@ function createSocialHandler(deps) {
           const comments = raw.map((r) => parse(r)).filter((c) => !!c).map((c) => ({ id: c.id, name: c.n, text: c.x, t: c.t, mine: !!me && c.o === me }));
           return json({ comments });
         }
-        const [likes, counts, mine, recent] = await redis.pipeline([
+        const [likes, counts, mine, recent, reported] = await redis.pipeline([
           ["HGETALL", "likes:count"],
           ["HGETALL", "comments:count"],
           me ? ["SMEMBERS", `mine:${me}`] : ["SMEMBERS", "mine:nobody"],
-          ["LRANGE", "recent", 0, 4]
+          ["LRANGE", "recent", 0, 4],
+          ["HGETALL", "reports:count"]
         ]);
         const positive = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Number(v)]).filter(([, v]) => v > 0));
         return json({
           likes: positive(toObject(likes)),
           commentCounts: positive(toObject(counts)),
+          reportCounts: positive(toObject(reported)),
           mine: me ? mine : [],
           recent: recent.map((r) => parse(r)).filter((c) => !!c).map((c) => ({ id: c.id, place: c.p, name: c.n, text: c.x, t: c.t, mine: !!me && c.o === me }))
         });
@@ -2821,12 +2832,35 @@ function createSocialHandler(deps) {
         if (Number(length) > MAX_COMMENTS_PER_PLACE) await run(redis, "HINCRBY", "comments:count", place, -1);
         return json({ ok: true, comment: { id: item.id, name, text, t: item.t, mine: true } });
       }
+      if (body.action === "report") {
+        const kind = REPORT_KINDS.find((k) => k === body.kind);
+        if (!kind) return json({ error: "bad request" }, 400);
+        const key = `rptd:${me}:${place}`;
+        const [seen] = await redis.pipeline([["INCR", key], ["EXPIRE", key, REPORT_COOLDOWN_SECONDS]]);
+        if (Number(seen) > 1) return json({ ok: true, already: true });
+        const item = { p: place, k: kind, t: now(), o: me };
+        await redis.pipeline([
+          ["LPUSH", "reports", JSON.stringify(item)],
+          ["LTRIM", "reports", 0, MAX_REPORTS - 1],
+          ["HINCRBY", "reports:count", place, 1]
+        ]);
+        return json({ ok: true });
+      }
+      if (body.action === "dismiss-reports") {
+        if (!admin) return json({ error: "admin only" }, 403);
+        const [all, counts] = await redis.pipeline([["LRANGE", "reports", 0, -1], ["HGETALL", "reports:count"]]);
+        const mine = all.filter((r) => parse(r)?.p === place);
+        await redis.pipeline([
+          ...mine.map((r) => ["LREM", "reports", 1, r]),
+          ["HINCRBY", "reports:count", place, -(Number(toObject(counts)[place]) || 0)]
+        ]);
+        return json({ ok: true });
+      }
       if (body.action === "delete") {
         const [all, recentAll] = await redis.pipeline([["LRANGE", `comments:${place}`, 0, -1], ["LRANGE", "recent", 0, -1]]);
         const raw = all.find((r) => parse(r)?.id === body.id);
         if (!raw) return json({ error: "no such comment" }, 404);
         const owner = parse(raw).o;
-        const admin = !!deps.adminToken && sameSecret(req.headers.get("x-admin") ?? "", deps.adminToken);
         if (owner !== me && !admin) return json({ error: "not yours to delete" }, 403);
         const rawRecent = recentAll.find((r) => parse(r)?.id === body.id);
         await redis.pipeline([

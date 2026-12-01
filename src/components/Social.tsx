@@ -3,7 +3,7 @@ import type { Place } from "../../shared/types";
 import { IconComment, IconHeart } from "./Icons";
 import { burstAt } from "../lib/fx";
 import {
-  ago, deleteComment, fetchComments, isAdmin, postComment, saveName, savedName, setLike, useSocial, type PlaceComment, type RecentComment,
+  ago, deleteComment, dismissReports, fetchComments, fetchReports, isAdmin, postComment, reportProblem, type PlaceReport, type ReportKind, saveName, savedName, setLike, useSocial, type PlaceComment, type RecentComment,
 } from "../lib/social";
 import { placeById } from "../data";
 
@@ -147,6 +147,58 @@ export function SayingFeed({ items, onOpen }: { items: RecentComment[]; onOpen: 
           </button>
         ))}
       </div>
+    </section>
+  );
+}
+
+const REPORT_LABEL: Record<ReportKind, string> = { closed: "Closed", "not-delivering": "Not delivering to me", "wrong-info": "Wrong info" };
+
+/** "Something wrong?" under the order buttons: three plain choices, one tap each. Hidden when likes and comments are off. */
+export function ReportProblem({ place }: { place: Place }) {
+  const s = useSocial();
+  const [open, setOpen] = useState(false);
+  if (s.status !== "ready") return null;
+  const n = s.reportCounts[place.id] ?? 0;
+  return (
+    <div class="report">
+      {n >= 2 && <p class="linknote">{n} people recently said there is a problem here. Check the app before you order.</p>}
+      {open ? (
+        <div class="chips" role="group" aria-label="What is wrong?">
+          {(Object.keys(REPORT_LABEL) as ReportKind[]).map((k) => (
+            <button key={k} class="chip" type="button" onClick={() => { setOpen(false); void reportProblem(place.id, k); }}>{REPORT_LABEL[k]}</button>
+          ))}
+        </div>
+      ) : (
+        <button class="now-change" type="button" onClick={() => setOpen(true)}>Something wrong with this place?</button>
+      )}
+    </div>
+  );
+}
+
+/** For Shivang only: what people reported, newest first, with a button to clear a place once it is sorted. */
+export function ReportsAdmin({ onOpen }: { onOpen: (p: Place) => void }) {
+  const s = useSocial();
+  const [list, setList] = useState<PlaceReport[] | null>(null);
+  const load = () => void fetchReports().then(setList);
+  useEffect(() => { if (s.status === "ready") load(); }, [s.status]);
+  if (s.status !== "ready" || !list?.length) return null;
+  const places = [...new Set(list.map((r) => r.place))];
+  return (
+    <section class="block personal" aria-label="Reports from visitors">
+      <header class="phead"><div><h2>Reports</h2><p>Only you can see this.</p></div></header>
+      <ul class="reports">
+        {places.map((id) => {
+          const p = placeById.get(id);
+          const mine = list.filter((r) => r.place === id);
+          return p ? (
+            <li key={id}>
+              <button class="linklike" type="button" onClick={() => onOpen(p)}>{p.name}</button>
+              <span>{mine.length} {mine.length === 1 ? "report" : "reports"}: {[...new Set(mine.map((r) => REPORT_LABEL[r.kind]))].join(", ")} · {ago(mine[0]!.t)}</span>
+              <button class="chip" type="button" onClick={() => void dismissReports(id).then((ok) => ok && load())}>Clear</button>
+            </li>
+          ) : null;
+        })}
+      </ul>
     </section>
   );
 }

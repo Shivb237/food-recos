@@ -9,7 +9,7 @@ import { hasRealZomato, swiggyLink, zomatoLink } from "../lib/links";
 import { burstAt, reducedMotion } from "../lib/fx";
 import { pushRecent, toggleSaved, useSaved } from "../lib/storage";
 import { toast } from "../lib/toast";
-import { Comments, SocialBar } from "./Social";
+import { Comments, ReportProblem, SocialBar } from "./Social";
 import { PriceBand, mealText } from "./PriceBand";
 import { setLike, useSocial } from "../lib/social";
 
@@ -172,6 +172,7 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
           </p>
         )}
         {(!place.swiggyUrl || !hasRealZomato(place)) && <p class="linknote">{[!place.swiggyUrl && "Swiggy", !hasRealZomato(place) && "Zomato"].filter(Boolean).join(" and ")} open{place.swiggyUrl && hasRealZomato(place) ? "" : !place.swiggyUrl && !hasRealZomato(place) ? "" : "s"} a search for this place.</p>}
+        <ReportProblem place={place} />
         {onAgain && <button class="cta again" type="button" onClick={onAgain}><IconShuffle />Pick another</button>}
         <div class="subactions">
           <button

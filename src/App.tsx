@@ -16,8 +16,8 @@ import { type HistoryState, type Route, useLocationState } from "./lib/router";
 import { buildIndex, searchPlaces } from "./lib/search";
 import { clearRecent, useRecent, useSaved } from "./lib/storage";
 import { toast, useToast } from "./lib/toast";
-import { startSocial, useSocial } from "./lib/social";
-import { SayingFeed } from "./components/Social";
+import { isAdmin, startSocial, useSocial } from "./lib/social";
+import { ReportsAdmin, SayingFeed } from "./components/Social";
 import { MOOD_CREDITS, pexelsPage } from "./moodCredits";
 import "./styles/app.css";
 
@@ -230,6 +230,7 @@ export function App() {
                   <header class="phead"><div><h2 id="moods-h">What are you craving?</h2></div></header>
                   <MoodTiles moods={moods} counts={moodCounts} onPick={(m: Mood) => navigate({ view: "mood", id: m.id })} />
                 </section>
+                {isAdmin() && <ReportsAdmin onOpen={openPlace} />}
                 {social.status === "ready" && lovedPlaces.length > 0 && <PersonalRow title="Most loved" sub="What people here are liking." places={lovedPlaces} onOpen={openPlace} />}
                 {social.status === "ready" && <SayingFeed items={social.recent} onOpen={openPlace} />}
                 {savedPlaces.length > 0 && <PersonalRow title="Saved by you" sub="Your shortlist, on this device." places={savedPlaces} onOpen={openPlace} />}
