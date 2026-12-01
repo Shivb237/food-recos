@@ -51,6 +51,26 @@ Written 1 Dec 2026, as a follow-up to `docs/product-audit.md`. Tags: **[docs]** 
 7. **Data limits cut into your own pipeline.** Your price bands come from delivery menus. Automating that with the API and storing menus long-term is a grey area under their data rules, and "competitive benchmarking" is banned. Ask before automating.
 8. **Single-platform risk.** Terms, access and fees can change; Zomato shows a vendor can say no to third parties overnight. Keep the app useful with the integration switched off.
 
+## 4b. Live test results (2 Dec 2026, read-only, your signed-in Swiggy session, Manikonda coordinates 17.4049, 78.3866)
+
+Eight read-only calls: six `search_restaurants`, one `search_menu`, and one `get_restaurant_menu` that failed. No cart, order or address tool was called.
+
+**Confirmed**
+- `search_restaurants` works from **plain coordinates** and returns, per restaurant: id, rating and count, cost for two, area, **distance in km, delivery time (minutes and range), `availabilityStatus`** (`OPEN`, `CLOSED - FOR NOW` with "Opens next at 12 noon, today"), free-delivery flag and an image. Results come back in about ten per page.
+- `search_menu` with `vegFilter: 1` returns dishes with **price, veg flag, stock, bestseller flag, dish rating, restaurant id, ETA and distance**. A "dosa" query listed 10 of 411 matches with prices from ₹99 to ₹179 and real ETAs.
+- Restaurant ids are stable across Swiggy surfaces: Rajthali's id `467848` matches the id in its Dineout page address.
+
+**Surprises that change the design**
+1. **`get_restaurant_menu` refused coordinates** and demanded a saved `addressId` ("addressId is required"), although its description says coordinates work. A guest cannot browse a full menu; a signed-in user's saved address (personal data) is needed. Dish-level `search_menu` works with coordinates and covers most of what a guide needs.
+2. **The `veg` field appears only on pure-veg places.** Its absence does not mean non-veg, so it cannot label "Veg options" versus "Veg & non-veg". Use `search_menu` with `vegFilter` instead, or keep our own labels.
+3. **Search is fuzzy and returns ads.** Several results are tagged "(Ad)". Name searches return the nearest similar names, not exact matches, so each curated place needs name-matching, and a miss does not prove the place is absent.
+4. **Not every curated place delivers to Manikonda.** "Punjabi Affair" and "Greens and More" returned no match at these coordinates, which is itself the "delivers to you" signal the live layer would show. "Rajthali" appeared as "Raj Thali" (Jubilee Hills, 5.6 km) and was closed at the time of the test.
+5. **No public web address in results.** Only ids come back. Building a `swiggy.com` link from an id is untested.
+6. **Different outlets than our links.** Swiggy's Manikonda "BOX8 Desi Meals" is id `383435` (0.8 km, 25 min), nearer than the Gachibowli outlet I linked earlier (`435720`). Haldiram's nearest outlet in these results is Gachibowli id `315510`, while our stored link is another outlet. Millet Express' nearest result was Madhapur id `837591` (6.6 km).
+7. **A place we listed without a Swiggy link now has one:** Tadka Treats is id `1393000` (Gachibowli, 5.7 km). Other curated places seen: California Burrito `854584`, Harvest Salad Co `1271502`.
+
+**What this means:** the live layer works for discovery with only coordinates (open now, ETA, distance, dish prices), but menus need a signed-in address, results contain ads, and matching our curated places by name must tolerate misses. The time-of-day "light dinner" idea can run directly on `search_menu` with a veg filter (for example dosa, idli, khichdi, salad), which is better than my hand-written tags for the live version.
+
 ## 5. What we can do with it (ranked by value over risk)
 
 | # | Idea | Needs Swiggy approval? | Value | Risk |
