@@ -1,7 +1,7 @@
 import { useMemo, useState } from "preact/hooks";
 import { BAND_LABEL, bandFor } from "../../shared/price";
 import { slugify } from "../../shared/slug";
-import { SLOTS, type Place, type Rating, type SectionId, type Slot, type VegKind } from "../../shared/types";
+import { SLOTS, STYLES, type Place, type Rating, type SectionId, type Slot, type Style, type VegKind } from "../../shared/types";
 import { SLOT_LABEL } from "../lib/slot";
 import { moods, places, sections } from "../data";
 import { DEV_HEADERS, PhotoGrid, api } from "./PhotoPicker";
@@ -40,6 +40,7 @@ export function AddRestaurant() {
   const [veg, setVeg] = useState<VegKind>("options");
   const [slots, setSlots] = useState<Slot[]>(["lunch", "dinner"]);
   const [light, setLight] = useState(false);
+  const [styles, setStyles] = useState<Style[]>([]);
   const [rating, setRating] = useState<Rating | null>(null);
   const [dining, setDining] = useState("");
   const [mealPrice, setMealPrice] = useState("");
@@ -88,7 +89,7 @@ export function AddRestaurant() {
     if (!chosen) return;
     setBusy(true); setErrors([]); setError(null);
     const place: Partial<Place> = {
-      name, searchName, section, cuisine, moods: moodIds, slots, light, veg, rating, price: dining || null, note: note || null, flag: flag || null, closed,
+      name, searchName, section, cuisine, moods: moodIds, slots, light, styles, veg, rating, price: dining || null, note: note || null, flag: flag || null, closed,
       googleMapsUrl: mapsUrl, swiggyUrl: swiggy || null, zomatoUrl: zomato || null, triedByShivang: tried,
       mealPrice: meal, priceSource: source || null, priceConfidence: meal ? confidence : null,
     };
@@ -152,6 +153,9 @@ export function AddRestaurant() {
             <label>Cuisine (a few words)<input value={cuisine} placeholder="e.g. Hyderabadi biryani" onInput={(e) => setCuisine((e.currentTarget as HTMLInputElement).value)} /></label>
             <div class="chipset" role="group" aria-label="Moods">
               {moods.map((m) => <button key={m.id} type="button" class="chip" aria-pressed={moodIds.includes(m.id)} onClick={() => setMoodIds((l) => l.includes(m.id) ? l.filter((x) => x !== m.id) : [...l, m.id])}>{m.short}</button>)}
+            </div>
+            <div class="chipset" role="group" aria-label="Food style">
+              {STYLES.map((s) => <button key={s} type="button" class="chip" aria-pressed={styles.includes(s)} onClick={() => setStyles((l) => l.includes(s) ? l.filter((x) => x !== s) : [...l, s])}>{s}</button>)}
             </div>
             <div class="chipset" role="group" aria-label="Meal times">
               {SLOTS.map((s) => <button key={s} type="button" class="chip" aria-pressed={slots.includes(s)} onClick={() => setSlots((l) => l.includes(s) ? l.filter((x) => x !== s) : [...l, s])}>{SLOT_LABEL[s]}</button>)}

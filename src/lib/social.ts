@@ -1,4 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
+import { placeById } from "../data";
+import { recordTaste } from "./taste";
 import { toast } from "./toast";
 
 /**
@@ -118,6 +120,7 @@ export async function setLike(place: string, on: boolean): Promise<void> {
     mine: on ? [...state.mine, place] : state.mine.filter((p) => p !== place),
     likes: { ...state.likes, [place]: Math.max(0, (state.likes[place] ?? 0) + (on ? 1 : -1)) },
   });
+  if (on) { const p = placeById.get(place); if (p) recordTaste(p, "like"); }
   const r = await api("/api/social", { action: "like", place, on }).catch(() => null);
   if (!r || !r.ok) {
     set({ mine: before.mine, likes: before.likes });

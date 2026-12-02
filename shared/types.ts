@@ -5,6 +5,10 @@ export type SectionId = (typeof SECTION_IDS)[number];
 export const SLOTS = ["breakfast", "lunch", "snack", "dinner"] as const;
 export type Slot = (typeof SLOTS)[number];
 
+/** What kind of food a place is, for browsing and for learning taste. A place can have several. */
+export const STYLES = ["north", "south", "andhra", "bihari", "biryani", "chinese", "healthy", "snacks", "sweets", "global"] as const;
+export type Style = (typeof STYLES)[number];
+
 export type PriceBand = "budget" | "mid" | "premium";
 
 export const VEG_KINDS = ["pure", "both", "options"] as const;
@@ -45,6 +49,8 @@ export interface Place {
   slots: Slot[];
   /** A lighter pick (salads, khichdi, tiffins, millets). Our judgement of the food, never a health claim. */
   light: boolean;
+  /** Kinds of food, for categories and taste. */
+  styles: Style[];
   /** Did Swiggy list this place as delivering to Manikonda when last checked (see swiggyChecked)? "unsure" = not in the first results, not proof it is absent. */
   swiggyHere: "yes" | "no" | "unsure";
   /** Date of that check, YYYY-MM-DD, or null if never checked. */

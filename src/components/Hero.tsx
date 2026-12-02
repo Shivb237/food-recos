@@ -21,7 +21,7 @@ export function Hero({ onSearch, count }: { onSearch: () => void; count: number 
         <span class="hello" style={{ "--d": 0 } as Record<string, number>}>{greeting()}</span>
         <h1 style={{ "--d": 1 } as Record<string, number>}>Aaj kya <span>order karein?</span></h1>
         <p class="hero-sub" style={{ "--d": 2 } as Record<string, number>}>
-          What should you order today? Trusted local picks, chosen by time of day, budget and how light you want it. {count} places, curated by Shivang.
+          Trusted local picks by time of day, budget and mood. {count} places, curated by Shivang.
         </p>
       </section>
       <button class="searchbtn" type="button" onClick={onSearch}><IconSearch />Search a restaurant or cuisine</button>

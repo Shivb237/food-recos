@@ -278,3 +278,19 @@ h1, h2, h3 { margin: 0; }
 .doc li b { color: var(--fg); }
 .footlinks { display: flex; gap: 18px; justify-content: center; }
 .footlinks .linklike { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Rating count on the chip, and the "Not for me" cross on list cards */
+.rcount { font-weight: 600; font-size: 10.5px; opacity: 0.92; }
+.cardwrap { position: relative; min-width: 0; }
+.hide-btn { position: absolute; top: 38px; right: 8px; z-index: 4; width: 26px; height: 26px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: oklch(0 0 0 / 0.38); color: #fff; opacity: 0.85; transition: opacity var(--t-fast), transform var(--t-fast) var(--ease-out); }
+.hide-btn svg { width: 12px; height: 12px; stroke-width: 2.6; }
+.hide-btn:hover { opacity: 1; transform: scale(1.08); }
+
+/* Browse: sticky filter bar and the result grid */
+.filterbar { position: sticky; top: calc(env(safe-area-inset-top) + 47px); z-index: 14; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 10px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.filterbar::-webkit-scrollbar { display: none; }
+.fsel { appearance: none; -webkit-appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 9px center; background-size: 13px; color: var(--fg); }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.browse-grid { margin-top: 16px; }
+.showmore { display: block; margin: 22px auto 0; background: var(--soft); border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 800; cursor: pointer; }
+.media .chip-tl .vbadge.options .vtext { max-width: 68px; overflow: hidden; text-overflow: ellipsis; }

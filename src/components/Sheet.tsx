@@ -12,6 +12,7 @@ import { toast } from "../lib/toast";
 import { Comments, ReportProblem, SocialBar } from "./Social";
 import { PriceBand, mealText } from "./PriceBand";
 import { setLike, useSocial } from "../lib/social";
+import { recordTaste } from "../lib/taste";
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])';
 
@@ -164,8 +165,8 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
       {place.flag && !place.closed && <div class="sflag"><b>Good to know</b>{place.flag}</div>}
 
       <div class="actions">
-        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener">{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
-        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener">{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
+        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
+        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
         {place.swiggyHere !== "yes" && place.swiggyChecked && (
           <p class="linknote">
             {place.swiggyHere === "no" ? "Swiggy said it does not deliver to Manikonda" : "We could not find it on Swiggy for Manikonda"} when we checked on {new Date(place.swiggyChecked).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}. Check the app before you plan on it.
@@ -181,6 +182,7 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
             aria-pressed={saved}
             onClick={(e) => {
               const on = toggleSaved(place.id);
+              if (on) recordTaste(place, "save");
               toast(on ? "Saved to your list" : "Removed from your list");
               if (on) burstAt(e.currentTarget, { n: 18, spread: 0.8 });
             }}
