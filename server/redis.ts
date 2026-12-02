@@ -60,7 +60,7 @@ export function upstashFromEnv(env: Record<string, string | undefined>): Redis |
 
 type Value = { type: "string"; v: string } | { type: "hash"; v: Map<string, string> } | { type: "set"; v: Set<string> } | { type: "list"; v: string[] };
 
-/** Supports exactly the commands this project uses: INCR INCRBY EXPIRE SADD SREM SMEMBERS HINCRBY HGETALL LPUSH LTRIM LRANGE LREM DEL. */
+/** Supports exactly the commands this project uses: GET SET INCR INCRBY EXPIRE SADD SREM SMEMBERS HINCRBY HGETALL LPUSH LTRIM LRANGE LREM DEL. */
 export function memoryRedis(now: () => number = Date.now): Redis {
   const data = new Map<string, Value>();
   const expires = new Map<string, number>();
@@ -110,6 +110,14 @@ export function memoryRedis(now: () => number = Date.now): Redis {
         if (ttl !== undefined) expires.set(k, ttl);
         return next;
       }
+      case "GET":
+        return peek(k, "string") ?? null;
+      case "SET":
+        // SET key value [EX seconds]
+        data.set(k, { type: "string", v: String(a[0]) });
+        expires.delete(k);
+        if (String(a[1] ?? "").toUpperCase() === "EX") expires.set(k, now() + int(a[2]!) * 1000);
+        return "OK";
       case "EXPIRE":
         if (!live(k)) return 0;
         expires.set(k, now() + int(a[0]!) * 1000);

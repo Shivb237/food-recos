@@ -2798,6 +2798,13 @@ function memoryRedis(now = Date.now) {
         if (ttl !== void 0) expires.set(k, ttl);
         return next;
       }
+      case "GET":
+        return peek(k, "string") ?? null;
+      case "SET":
+        data.set(k, { type: "string", v: String(a[0]) });
+        expires.delete(k);
+        if (String(a[1] ?? "").toUpperCase() === "EX") expires.set(k, now() + int(a[2]) * 1e3);
+        return "OK";
       case "EXPIRE":
         if (!live(k)) return 0;
         expires.set(k, now() + int(a[0]) * 1e3);
@@ -2977,9 +2984,9 @@ function createSocialHandler(deps) {
       }
       if (body.action === "comment") {
         const name = cleanLine(body.name).slice(0, NAME_MAX);
-        const text = cleanText(body.text).slice(0, TEXT_MAX);
-        if (!name || !text) return json({ error: "a name and a comment are needed" }, 400);
-        const item = { id: newId(), n: name, x: text, t: now(), o: me };
+        const text2 = cleanText(body.text).slice(0, TEXT_MAX);
+        if (!name || !text2) return json({ error: "a name and a comment are needed" }, 400);
+        const item = { id: newId(), n: name, x: text2, t: now(), o: me };
         const recent = { ...item, p: place };
         const [length] = await redis.pipeline([
           ["LPUSH", `comments:${place}`, JSON.stringify(item)],
@@ -2989,7 +2996,7 @@ function createSocialHandler(deps) {
           ["LTRIM", "recent", 0, MAX_RECENT - 1]
         ]);
         if (Number(length) > MAX_COMMENTS_PER_PLACE) await run(redis, "HINCRBY", "comments:count", place, -1);
-        return json({ ok: true, comment: { id: item.id, name, text, t: item.t, mine: true } });
+        return json({ ok: true, comment: { id: item.id, name, text: text2, t: item.t, mine: true } });
       }
       if (body.action === "report") {
         const kind = REPORT_KINDS.find((k) => k === body.kind);
@@ -3063,8 +3070,8 @@ function orderByPicks(list, picks) {
   return [...first, ...rest].map((i) => list[i]);
 }
 async function refused(res) {
-  const text = res.status === 429 ? await res.text().catch(() => "") : "";
-  return { ok: false, status: res.status, daily: /per.?day/i.test(text) };
+  const text2 = res.status === 429 ? await res.text().catch(() => "") : "";
+  return { ok: false, status: res.status, daily: /per.?day/i.test(text2) };
 }
 async function fetchPhotoRefs(doFetch, key, placeId) {
   try {
@@ -3158,6 +3165,241 @@ function createPhotoHandler(deps) {
   };
 }
 
+// shared/tracking.ts
+var TITLE = {
+  confirmed: "Order confirmed",
+  preparing: "Preparing your food",
+  picked_up: "Out for delivery",
+  delivered: "Delivered. Enjoy!",
+  cancelled: "Order cancelled"
+};
+var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+var text = (v, max = 120) => typeof v === "string" ? v.trim().slice(0, max) : "";
+function fromSwiggy(o) {
+  const orderId = text(o.orderId, 40);
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(orderId)) return null;
+  const progress = Math.round(clamp(Number(o.progressPercentage) || 0, 0, 100));
+  const raw = text(o.orderStatus).toLowerCase();
+  const status = /cancel/.test(raw) ? "cancelled" : raw === "delivered" || progress >= 100 ? "delivered" : /picked|out_for|out for|on_the_way|dispatch/.test(raw) ? "picked_up" : progress < 20 ? "confirmed" : progress < 55 ? "preparing" : "picked_up";
+  return {
+    orderId,
+    restaurant: text(o.subtitle) || "Your order",
+    status,
+    title: text(o.title) || TITLE[status],
+    etaText: status === "delivered" || status === "cancelled" ? null : text(o.etaText, 30) || null,
+    progress,
+    trackUrl: `https://www.swiggy.com/track-order/${orderId}`,
+    demo: false
+  };
+}
+var pollSecondsFrom = (v) => Math.max(15, parseInt(String(v ?? ""), 10) || 30);
+
+// server/swiggy.ts
+var AUTH = "https://mcp.swiggy.com/auth";
+var FOOD = "https://mcp.swiggy.com/food";
+var COOKIE = "aajkya_sid";
+var SESSION_SECONDS = 30 * 86400;
+var b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+var unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+var randomId = (bytes = 24) => b64u(crypto.getRandomValues(new Uint8Array(bytes)));
+async function pkce() {
+  const verifier = randomId(48);
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  return { verifier, challenge: b64u(new Uint8Array(hash)) };
+}
+var aesKey = async (secret) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function seal(secret, value) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(secret), new TextEncoder().encode(JSON.stringify(value))));
+  return b64u(new Uint8Array([...iv, ...body]));
+}
+async function unseal(secret, sealed) {
+  try {
+    const all = unb64u(sealed);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, await aesKey(secret), all.slice(12));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch {
+    return null;
+  }
+}
+function parseMcp(body, contentType, id) {
+  try {
+    if (!contentType.includes("text/event-stream")) return JSON.parse(body);
+    for (const line of body.split(/\r?\n/)) {
+      if (!line.startsWith("data:")) continue;
+      const msg = JSON.parse(line.slice(5));
+      if (msg.id === id) return msg;
+    }
+  } catch {
+  }
+  return null;
+}
+var Unauthorized = class extends Error {
+};
+var json3 = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers } });
+var sameSecret2 = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | c.charCodeAt(0) ^ b.charCodeAt(i), 0) === 0;
+function createSwiggyRoutes(deps) {
+  const f = deps.fetchImpl ?? fetch;
+  const now = deps.now ?? Date.now;
+  const on = deps.enabled && !!deps.redis && deps.secret.length >= 16;
+  const redis = deps.redis;
+  const sidOf = (req) => {
+    const m = new RegExp(`(?:^|;\\s*)${COOKIE}=([A-Za-z0-9_-]{20,64})`).exec(req.headers.get("cookie") ?? "");
+    return m ? m[1] : null;
+  };
+  const load = async (sid) => {
+    const raw = await run(redis, "GET", `sw:s:${sid}`);
+    return typeof raw === "string" ? unseal(deps.secret, raw) : null;
+  };
+  const save = async (sid, s) => void await run(redis, "SET", `sw:s:${sid}`, await seal(deps.secret, s), "EX", SESSION_SECONDS);
+  const origin = (req) => (deps.origin ?? new URL(req.url).origin).replace(/\/$/, "");
+  const cookie = (sid, secure, maxAge = SESSION_SECONDS) => `${COOKIE}=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
+  const tokenRequest = async (params) => {
+    const res = await f(`${AUTH}/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body: new URLSearchParams(params), signal: AbortSignal.timeout(1e4) });
+    if (!res.ok) throw new Unauthorized(`token ${res.status}`);
+    return await res.json();
+  };
+  const adopt = (s, t) => {
+    if (!t.access_token) throw new Unauthorized("no access token");
+    s.access = t.access_token;
+    s.refresh = t.refresh_token ?? s.refresh;
+    s.expiresAt = now() + (t.expires_in ?? 3600) * 1e3;
+  };
+  const freshToken = async (sid, s) => {
+    if (s.access && (s.expiresAt ?? 0) > now() + 6e4) return s.access;
+    if (!s.refresh || !s.clientId) throw new Unauthorized("not connected");
+    adopt(s, await tokenRequest({ grant_type: "refresh_token", refresh_token: s.refresh, client_id: s.clientId }));
+    await save(sid, s);
+    return s.access;
+  };
+  const post = (token, body, mcp) => f(FOOD, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...mcp ? { "Mcp-Session-Id": mcp } : {} },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(1e4)
+  });
+  const callTool = async (sid, s, token, tool, args) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!s.mcp) {
+        const init = await post(token, { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "aaj-kya", version: "1.0" } } });
+        if (init.status === 401) throw new Unauthorized("mcp 401");
+        if (!init.ok) throw new Error(`mcp init ${init.status}`);
+        s.mcp = init.headers.get("mcp-session-id") ?? "";
+        await post(token, { jsonrpc: "2.0", method: "notifications/initialized" }, s.mcp || void 0);
+        await save(sid, s);
+      }
+      const res = await post(token, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: tool, arguments: args } }, s.mcp || void 0);
+      if (res.status === 401) throw new Unauthorized("mcp 401");
+      if ((res.status === 400 || res.status === 404) && attempt === 0) {
+        s.mcp = void 0;
+        continue;
+      }
+      if (!res.ok) throw new Error(`mcp ${res.status}`);
+      const msg = parseMcp(await res.text(), res.headers.get("content-type") ?? "", 2);
+      const result = msg?.result;
+      let sc = result?.structuredContent;
+      if (!sc) try {
+        sc = JSON.parse(result?.content?.[0]?.text ?? "null");
+      } catch {
+      }
+      return sc?.data ?? sc ?? {};
+    }
+    throw new Error("mcp session");
+  };
+  const off = () => json3({ error: "not available" }, 404);
+  return {
+    "/api/swiggy/status": async (req) => {
+      if (!on) return json3({ enabled: false, connected: false });
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      return json3({ enabled: true, connected: !!s?.refresh });
+    },
+    "/api/swiggy/connect": async (req) => {
+      if (!on) return off();
+      const base = origin(req);
+      if (!/^https:\/\//.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) return json3({ error: "needs https or localhost" }, 400);
+      const redirectUri = `${base}/api/swiggy/callback`;
+      try {
+        const key = `sw:client:${redirectUri}`;
+        let clientId = await run(redis, "GET", key);
+        if (!clientId) {
+          const reg = await f(`${AUTH}/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ client_name: "Aaj Kya", redirect_uris: [redirectUri], grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "none", scope: "mcp:tools" }),
+            signal: AbortSignal.timeout(1e4)
+          });
+          if (!reg.ok) return json3({ error: "Swiggy refused the registration" }, 502);
+          clientId = (await reg.json()).client_id ?? null;
+          if (!clientId) return json3({ error: "no client id" }, 502);
+          await run(redis, "SET", key, clientId);
+        }
+        const sid = sidOf(req) ?? randomId();
+        const { verifier, challenge } = await pkce();
+        const state = randomId(18);
+        await save(sid, { clientId, verifier, state, redirectUri });
+        const url = new URL(`${AUTH}/authorize`);
+        for (const [k, v] of Object.entries({ response_type: "code", client_id: clientId, redirect_uri: redirectUri, scope: "mcp:tools", state, code_challenge: challenge, code_challenge_method: "S256" })) url.searchParams.set(k, v);
+        return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie(sid, base.startsWith("https")), "Cache-Control": "no-store" } });
+      } catch {
+        return json3({ error: "could not reach Swiggy" }, 502);
+      }
+    },
+    "/api/swiggy/callback": async (req) => {
+      if (!on) return off();
+      const q = new URL(req.url).searchParams;
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      const home = (flag) => new Response(null, { status: 302, headers: { Location: `/?swiggy=${flag}`, "Cache-Control": "no-store" } });
+      if (q.get("error") || !sid || !s?.state || !s.verifier || !s.clientId || !s.redirectUri) return home("failed");
+      if (!sameSecret2(q.get("state") ?? "", s.state) || !q.get("code")) return home("failed");
+      try {
+        adopt(s, await tokenRequest({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: s.redirectUri, client_id: s.clientId, code_verifier: s.verifier }));
+        s.state = s.verifier = void 0;
+        await save(sid, s);
+        return home("connected");
+      } catch {
+        return home("failed");
+      }
+    },
+    "/api/swiggy/track": async (req) => {
+      if (!on) return off();
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      if (!sid || !s?.refresh) return json3({ error: "not connected" }, 401);
+      const bucket = `sw:rl:${sid}:${Math.floor(now() / 1e4)}`;
+      const [used] = await redis.pipeline([["INCR", bucket], ["EXPIRE", bucket, 30]]);
+      if (Number(used) > 4) return json3({ error: "slow down" }, 429);
+      const orderId = new URL(req.url).searchParams.get("orderId");
+      if (orderId !== null && !/^[A-Za-z0-9_-]{1,40}$/.test(orderId)) return json3({ error: "bad order id" }, 400);
+      try {
+        const token = await freshToken(sid, s);
+        if (orderId) {
+          const d2 = await callTool(sid, s, token, "get_food_delivery_status", { orderId });
+          return json3({ delivered: d2.delivered === true, cancelled: d2.cancelled === true, statusText: typeof d2.statusText === "string" ? d2.statusText.slice(0, 120) : null });
+        }
+        const d = await callTool(sid, s, token, "track_food_order", {});
+        const raw = Array.isArray(d.orders) ? d.orders : [];
+        const orders = raw.flatMap((o) => fromSwiggy(o) ?? []);
+        return json3({ orders, pollSeconds: pollSecondsFrom(raw[0]?.pollingDuration) });
+      } catch (e) {
+        if (e instanceof Unauthorized) {
+          await run(redis, "DEL", `sw:s:${sid}`);
+          return json3({ error: "reconnect" }, 401);
+        }
+        return json3({ error: "Swiggy did not answer" }, 502);
+      }
+    },
+    "/api/swiggy/disconnect": async (req) => {
+      if (!on) return off();
+      if (req.method !== "POST" || req.headers.get("x-requested-with") !== "aajkya") return json3({ error: "not allowed" }, 405);
+      const sid = sidOf(req);
+      if (sid) await run(redis, "DEL", `sw:s:${sid}`);
+      return json3({ ok: true }, 200, { "Set-Cookie": cookie("x".repeat(24), origin(req).startsWith("https"), 0) });
+    }
+  };
+}
+
 // server/routes.ts
 var bundledData = {
   placeIds: () => place_ids_default.places,
@@ -3180,7 +3422,13 @@ function createRoutes(data, env = process.env, kv = kvFromEnv(env), redis = defa
     validPlaces: new Set(places_default.places.map((p) => p.id)),
     adminToken: env.ADMIN_TOKEN || void 0
   });
-  return { "/api/photo": photo, "/api/social": social };
+  const swiggy = createSwiggyRoutes({
+    redis,
+    enabled: env.SWIGGY_LIVE === "1",
+    secret: env.SESSION_SECRET || (env.VERCEL ? "" : "local-dev-only-secret-change-me"),
+    origin: env.SITE_URL || void 0
+  });
+  return { "/api/photo": photo, "/api/social": social, ...swiggy };
 }
 var routes = createRoutes(bundledData);
 var photoHandler = routes["/api/photo"];

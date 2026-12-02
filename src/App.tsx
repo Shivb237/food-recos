@@ -16,7 +16,7 @@ import { type HistoryState, type Route, useLocationState } from "./lib/router";
 import { buildIndex, searchPlaces } from "./lib/search";
 import { clearRecent, useRecent, useSaved } from "./lib/storage";
 import { recordTaste } from "./lib/taste";
-import { startDemoOrder } from "./lib/tracker";
+import { connectSwiggy, disconnectSwiggy, initSwiggy, setCollapsed, startDemoOrder, useTracker } from "./lib/tracker";
 import { toast, useToast } from "./lib/toast";
 import { isAdmin, startSocial, useSocial } from "./lib/social";
 import { ReportsAdmin, SayingFeed } from "./components/Social";
@@ -36,7 +36,9 @@ export function App() {
   const saved = useSaved();
   const recent = useRecent();
   const social = useSocial();
+  const tracker = useTracker();
   useEffect(() => startSocial(), []);
+  useEffect(() => void initSwiggy(), []);
   // /?demo=order starts a scripted live order, to show the tracking screen.
   useEffect(() => { if (new URLSearchParams(location.search).get("demo") === "order") startDemoOrder("Box8 Desi Meals"); }, []);
   const toastMsg = useToast();
@@ -179,6 +181,15 @@ export function App() {
             <button class="brand" type="button" onClick={() => { if (route.view !== "home") goHome(); else scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }} title="Back to home">
               <i aria-hidden="true">?</i>Aaj Kya
             </button>
+            {tracker.swiggy.enabled && (
+              <button
+                class="trackbtn"
+                type="button"
+                onClick={() => (tracker.swiggy.connected ? (tracker.order ? setCollapsed(false) : toast("No order is on its way right now.")) : connectSwiggy())}
+              >
+                {tracker.swiggy.connected ? "Track my order" : "Connect Swiggy"}
+              </button>
+            )}
           </div>
         </header>
 
@@ -215,7 +226,9 @@ export function App() {
             <span class="footlinks">
               <button class="linklike" type="button" onClick={() => navigate({ view: "about" })}>About</button>
               <button class="linklike" type="button" onClick={() => navigate({ view: "privacy" })}>Privacy</button>
-              <button class="linklike" type="button" onClick={() => startDemoOrder("Box8 Desi Meals")}>Try live tracking (demo)</button>
+              {tracker.swiggy.enabled && (tracker.swiggy.connected
+                ? <button class="linklike" type="button" onClick={() => void disconnectSwiggy()}>Swiggy connected. Disconnect</button>
+                : <button class="linklike" type="button" onClick={connectSwiggy}>Connect Swiggy to track orders</button>)}
             </span>
             <span>Independent guide. Not affiliated with Swiggy, Zomato or Google.</span>
             <span>Ratings are from Google Maps unless marked Swiggy. Prices from Google, Swiggy or EazyDiner, October 2026. They change, so check the app.</span>
