@@ -7,6 +7,7 @@ import { ListView, type ListProps } from "./components/ListView";
 import { MoodTiles } from "./components/MoodTiles";
 import { About, Privacy } from "./components/About";
 import { Browse } from "./components/Browse";
+import { OrderTracker } from "./components/OrderTracker";
 import { PersonalRow, SectionBlock } from "./components/Blocks";
 import { PlaceDetail, RollingView, SheetShell } from "./components/Sheet";
 import { burstAt, reducedMotion } from "./lib/fx";
@@ -15,6 +16,7 @@ import { type HistoryState, type Route, useLocationState } from "./lib/router";
 import { buildIndex, searchPlaces } from "./lib/search";
 import { clearRecent, useRecent, useSaved } from "./lib/storage";
 import { recordTaste } from "./lib/taste";
+import { startDemoOrder } from "./lib/tracker";
 import { toast, useToast } from "./lib/toast";
 import { isAdmin, startSocial, useSocial } from "./lib/social";
 import { ReportsAdmin, SayingFeed } from "./components/Social";
@@ -35,6 +37,8 @@ export function App() {
   const recent = useRecent();
   const social = useSocial();
   useEffect(() => startSocial(), []);
+  // /?demo=order starts a scripted live order, to show the tracking screen.
+  useEffect(() => { if (new URLSearchParams(location.search).get("demo") === "order") startDemoOrder("Box8 Desi Meals"); }, []);
   const toastMsg = useToast();
   const index = useMemo(() => buildIndex(places, moods, sections), []);
   const moodCounts = useMemo(
@@ -211,6 +215,7 @@ export function App() {
             <span class="footlinks">
               <button class="linklike" type="button" onClick={() => navigate({ view: "about" })}>About</button>
               <button class="linklike" type="button" onClick={() => navigate({ view: "privacy" })}>Privacy</button>
+              <button class="linklike" type="button" onClick={() => startDemoOrder("Box8 Desi Meals")}>Try live tracking (demo)</button>
             </span>
             <span>Independent guide. Not affiliated with Swiggy, Zomato or Google.</span>
             <span>Ratings are from Google Maps unless marked Swiggy. Prices from Google, Swiggy or EazyDiner, October 2026. They change, so check the app.</span>
@@ -239,6 +244,7 @@ export function App() {
         </SheetShell>
       )}
 
+      <OrderTracker />
       {toastMsg && <div class="toast" role="status">{toastMsg}</div>}
     </>
   );
