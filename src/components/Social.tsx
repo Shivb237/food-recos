@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Place } from "../../shared/types";
-import { IconComment, IconHeart } from "./Icons";
+import { IconComment, IconHeart, IconSwap } from "./Icons";
 import { burstAt } from "../lib/fx";
 import {
   ago, deleteComment, dismissReports, fetchComments, fetchReports, isAdmin, postComment, reportProblem, type PlaceReport, type ReportKind, saveName, savedName, setLike, useSocial, type PlaceComment, type RecentComment,
@@ -36,7 +36,7 @@ export function SocialBar({ place }: { place: Place }) {
             void setLike(place.id, !liked);
           }}
         >
-          <IconHeart filled={liked} />
+          <IconSwap active={liked} off={<IconHeart />} on={<IconHeart filled />} />
         </button>
         <button class="ib" type="button" aria-label={`Comments${cc ? ` (${cc})` : ""}`} onClick={() => document.getElementById("comments")?.scrollIntoView({ block: "start", behavior: "smooth" })}>
           <IconComment />

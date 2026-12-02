@@ -4,7 +4,9 @@ export type Route =
   | { view: "home" }
   | { view: "mood"; id: string }
   | { view: "section"; id: string }
-  | { view: "search"; q: string };
+  | { view: "search"; q: string }
+  | { view: "about" }
+  | { view: "privacy" };
 
 export interface Loc {
   route: Route;
@@ -20,6 +22,8 @@ export function parseLocation(pathname: string, search: string): Loc {
   if (parts[0] === "mood" && parts[1]) route = { view: "mood", id: decodeURIComponent(parts[1]) };
   else if (parts[0] === "section" && parts[1]) route = { view: "section", id: decodeURIComponent(parts[1]) };
   else if (parts[0] === "search") route = { view: "search", q: params.get("q") ?? "" };
+  else if (parts[0] === "about") route = { view: "about" };
+  else if (parts[0] === "privacy") route = { view: "privacy" };
   return { route, place: place && /^[a-z0-9-]+$/.test(place) ? place : null };
 }
 
@@ -28,6 +32,8 @@ export function buildUrl({ route, place }: Loc): string {
   let path = "/";
   if (route.view === "mood") path = `/mood/${encodeURIComponent(route.id)}`;
   else if (route.view === "section") path = `/section/${encodeURIComponent(route.id)}`;
+  else if (route.view === "about") path = "/about";
+  else if (route.view === "privacy") path = "/privacy";
   else if (route.view === "search") {
     path = "/search";
     if (route.q) params.set("q", route.q);

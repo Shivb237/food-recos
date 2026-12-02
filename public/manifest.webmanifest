@@ -1,7 +1,7 @@
 {
-  "name": "Shivang's Manikonda Picks",
-  "short_name": "Manikonda Picks",
-  "description": "Shivang's go-to places to order from around Manikonda, Hyderabad.",
+  "name": "Aaj Kya",
+  "short_name": "Aaj Kya",
+  "description": "Trusted local picks for what to order today. Manikonda, Hyderabad edition.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

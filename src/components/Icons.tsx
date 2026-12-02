@@ -1,4 +1,10 @@
+import type { ComponentChildren } from "preact";
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true } as const;
+
+/** Two icons stacked; `active` cross-fades from `off` to `on` (the outgoing one blurs away). */
+export const IconSwap = ({ active, off, on }: { active: boolean; off: ComponentChildren; on: ComponentChildren }) => (
+  <span class="swap" data-on={active}><span class="swap-off">{off}</span><span class="swap-on">{on}</span></span>
+);
 
 export const IconSearch = () => <svg {...base}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>;
 export const IconBack = () => <svg {...base}><path d="M15 5l-7 7 7 7" /></svg>;

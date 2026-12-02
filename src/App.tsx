@@ -5,6 +5,7 @@ import { StickerDefs } from "./cards/stickers";
 import { Hero } from "./components/Hero";
 import { ListView, type ListProps } from "./components/ListView";
 import { MoodTiles } from "./components/MoodTiles";
+import { About, Privacy } from "./components/About";
 import { NowCard } from "./components/NowCard";
 import { PersonalRow, SectionBlock } from "./components/Blocks";
 import { PlaceDetail, RollingView, SheetShell } from "./components/Sheet";
@@ -21,7 +22,7 @@ import { ReportsAdmin, SayingFeed } from "./components/Social";
 import { MOOD_CREDITS, pexelsPage } from "./moodCredits";
 import "./styles/app.css";
 
-const SITE = "Shivang's Manikonda Picks";
+const SITE = "Aaj Kya";
 
 interface PickState {
   /** The place currently flashing by while shuffling; null once landed. */
@@ -156,6 +157,8 @@ export function App() {
       onBack: back, onOpen: openPlace, onPick: (pool) => runPick(pool, true),
     };
   }
+  if (route.view === "about") docTitle = `About · ${SITE}`;
+  else if (route.view === "privacy") docTitle = `Privacy · ${SITE}`;
   useEffect(() => { document.title = place ? `${place.name} · ${SITE}` : docTitle; }, [docTitle, place]);
 
   const [scrolled, setScrolled] = useState(false);
@@ -186,7 +189,7 @@ export function App() {
         <header class={`topbar ${scrolled ? "scrolled" : ""}`}>
           <div class={`wrap ${route.view === "home" ? "" : "wide"}`}>
             <button class="brand" type="button" onClick={() => { if (route.view !== "home") goHome(); else scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }} title="Back to home">
-              <i aria-hidden="true">S</i>Shivang's picks
+              <i aria-hidden="true">?</i>Aaj Kya
             </button>
           </div>
         </header>
@@ -195,6 +198,10 @@ export function App() {
           <main>
             {list ? (
               <ListView {...list} />
+            ) : route.view === "about" ? (
+              <About onBack={back} />
+            ) : route.view === "privacy" ? (
+              <Privacy onBack={back} />
             ) : (
               <>
                 <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} />
@@ -243,7 +250,12 @@ export function App() {
             )}
           </main>
           <footer class="footer">
-            <b>Curated by Shivang · Manikonda, Hyderabad</b>
+            <b>Aaj Kya · Manikonda edition · Curated by Shivang</b>
+            <span class="footlinks">
+              <button class="linklike" type="button" onClick={() => navigate({ view: "about" })}>About</button>
+              <button class="linklike" type="button" onClick={() => navigate({ view: "privacy" })}>Privacy</button>
+            </span>
+            <span>Independent guide. Not affiliated with Swiggy, Zomato or Google.</span>
             <span>Ratings are from Google Maps unless marked Swiggy. Prices from Google, Swiggy or EazyDiner, October 2026. They change, so check the app.</span>
             <span>Photos are from Google Maps contributors, shown with their credit, or are generated for places without one.</span>
             <span>Green mark: pure veg. Green and brown: serves veg and non-veg. "Veg options": veg dishes available, not confirmed pure veg.</span>

@@ -42,7 +42,7 @@ function Slides({ photos, placeName }: { photos: PlacePhoto[]; placeName: string
       >
         {photos.map((p, i) => (
           <figure class="slide" key={p.uri}>
-            <img src={p.uri} alt={`${placeName} photo ${i + 1}`} decoding="async" loading={i === 0 ? "eager" : "lazy"} referrerpolicy="no-referrer" />
+            <img class={p.author === "Swiggy" ? "swiggy-photo" : undefined} src={p.uri} alt={`${placeName} photo ${i + 1}`} decoding="async" loading={i === 0 ? "eager" : "lazy"} referrerpolicy="no-referrer" />
             <Credit photo={p} link />
           </figure>
         ))}
@@ -75,7 +75,7 @@ export function PlaceMedia({ place, wide = false, artOnly = false, gallery = fal
             <Slides photos={photos.photos} placeName={place.name} />
           ) : (
             <>
-              <img class="photo" src={photos.photos[0]!.uri} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onError={() => broken(photos.photos[0]!.uri)} />
+              <img class={`photo${photos.photos[0]!.author === "Swiggy" ? " swiggy-photo" : ""}`} src={photos.photos[0]!.uri} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onError={() => broken(photos.photos[0]!.uri)} />
               <Credit photo={photos.photos[0]!} link={false} />
             </>
           )

@@ -6,7 +6,7 @@ const greeting = () => {
   return h < 5 || h >= 22 ? "Late-night cravings?" : h < 11 ? "Good morning" : h < 16 ? "Good afternoon" : "Good evening";
 };
 
-/** The hero Shivang loves: drifting colour blobs, greeting, big question. Unchanged in look. */
+/** The hero: drifting colour blobs, greeting, big question in Hinglish with the English underneath. */
 export function Hero({ onSearch, count }: { onSearch: () => void; count: number }) {
   useEffect(() => {
     document.documentElement.classList.add("intro");
@@ -17,11 +17,11 @@ export function Hero({ onSearch, count }: { onSearch: () => void; count: number 
     <>
       <section class="hero">
         <div class="glow" aria-hidden="true"><i /><i /><i /></div>
-        <div class="stamp" aria-hidden="true">Est. Manikonda</div>
+        <div class="stamp" aria-hidden="true">Manikonda edition</div>
         <span class="hello" style={{ "--d": 0 } as Record<string, number>}>{greeting()}</span>
-        <h1 style={{ "--d": 1 } as Record<string, number>}>What should you <span>order today?</span></h1>
+        <h1 style={{ "--d": 1 } as Record<string, number>}>Aaj kya <span>order karein?</span></h1>
         <p class="hero-sub" style={{ "--d": 2 } as Record<string, number>}>
-          Shivang's go-to places around Manikonda, plus a few he wants to try. {count} spots with ratings, prices and a quick way to order.
+          What should you order today? Trusted local picks, chosen by time of day, budget and how light you want it. {count} places, curated by Shivang.
         </p>
       </section>
       <button class="searchbtn" type="button" onClick={onSearch}><IconSearch />Search a restaurant or cuisine</button>

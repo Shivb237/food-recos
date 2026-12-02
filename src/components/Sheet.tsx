@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { Place } from "../../shared/types";
 import { sectionById } from "../data";
-import { IconBookmark, IconClose, IconExternal, IconPin, IconShare, IconShuffle } from "./Icons";
+import { IconBookmark, IconClose, IconExternal, IconPin, IconShare, IconShuffle, IconSwap } from "./Icons";
 import { PlaceMedia } from "./PlaceMedia";
 import { VegBadge } from "./VegBadge";
 import { hasRealZomato, swiggyLink, zomatoLink } from "../lib/links";
@@ -104,7 +104,7 @@ function shareUrl(place: Place) {
 
 async function share(place: Place) {
   const url = shareUrl(place);
-  const data = { title: place.name, text: `${place.name}: Shivang's pick near Manikonda`, url };
+  const data = { title: place.name, text: `${place.name}: a pick on Aaj Kya near Manikonda`, url };
   try {
     if (navigator.share) return void (await navigator.share(data));
     await navigator.clipboard.writeText(url);
@@ -185,7 +185,7 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
               if (on) burstAt(e.currentTarget, { n: 18, spread: 0.8 });
             }}
           >
-            <IconBookmark filled={saved} />{saved ? "Saved" : "Save for later"}
+            <IconSwap active={saved} off={<IconBookmark />} on={<IconBookmark filled />} />{saved ? "Saved" : "Save for later"}
           </button>
           <button class="subbtn" type="button" onClick={() => share(place)}><IconShare />Share</button>
           {place.googleMapsUrl && <a class="subbtn" href={place.googleMapsUrl} target="_blank" rel="noopener"><IconPin />Map<IconExternal /></a>}
