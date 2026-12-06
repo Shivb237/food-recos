@@ -54,7 +54,7 @@ export function OrderTracker() {
         ))}
       </ol>
       {!done && order.status !== "cancelled" && <a class="map" href={order.trackUrl} target="_blank" rel="noopener">Open live map on Swiggy</a>}
-      <p class="note">{order.demo ? "A demo order. Nothing was ordered." : "Live from Swiggy. The map is on Swiggy's own page."}</p>
+      <p class="note">{order.demo ? "A demo order. Nothing was ordered." : "Powered by Swiggy. The map is on Swiggy's own page."}</p>
       <p class="sr-only" role="status" aria-live="polite">{order.title}{order.etaText ? `, about ${order.etaText} away` : ""}</p>
     </aside>
   );

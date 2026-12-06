@@ -343,3 +343,20 @@ h1, h2, h3 { margin: 0; }
 .tracker[data-status="delivered"] .map { display: none; }
 
 .trackbtn { border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--accent-fill); color: var(--on-accent); }
+
+/* Laptop: use the screen. Wide container; filters become a sticky left column beside the list; the order card floats bottom right. */
+@media (min-width: 1024px) {
+  .wrap, .wrap.wide { max-width: 1240px; padding-inline: 40px; }
+  .hero { padding: 44px 48px 40px; }
+  .hero h1 { font-size: clamp(50px, 4.4vw, 64px); max-width: 14ch; }
+  .hero-sub { font-size: 17px; }
+  .searchbtn { max-width: 520px; }
+  .block { margin-top: 56px; }
+  .browse { margin-top: 48px; display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  .browse > .phead { grid-column: 1 / -1; }
+  .browse .filterbar { position: sticky; top: 76px; flex-direction: column; align-items: stretch; overflow: visible; margin: 0; padding: 0; background: none; border: 0; gap: 8px; }
+  .browse .filterbar .chip { text-align: left; border-radius: var(--r-md); }
+  .browse-grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tracker { top: auto; bottom: 24px; }
+}
+@media (min-width: 1360px) { .browse-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

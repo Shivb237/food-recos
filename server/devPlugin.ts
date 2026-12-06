@@ -11,7 +11,8 @@ export function apiDevPlugin(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use(async (req: IncomingMessage, res: ServerResponse, next) => {
-        const url = new URL(req.url ?? "/", "http://localhost");
+        // Use the real host and port: Swiggy sign-in builds its return address from it.
+        const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
         if (!url.pathname.startsWith("/api/")) return next();
         try {
           const { devRoutes } = (await server.ssrLoadModule("/server/devRoutes.ts")) as typeof import("./devRoutes");
