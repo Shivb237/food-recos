@@ -7,7 +7,7 @@ const greeting = () => {
 };
 
 /** The hero: drifting colour blobs, greeting, big question in Hinglish with the English underneath. */
-export function Hero({ onSearch, count }: { onSearch: () => void; count: number }) {
+export function Hero({ onSearch, onSpin, count }: { onSearch: () => void; onSpin?: () => void; count: number }) {
   useEffect(() => {
     document.documentElement.classList.add("intro");
     const t = setTimeout(() => document.documentElement.classList.remove("intro"), 2200);
@@ -24,7 +24,10 @@ export function Hero({ onSearch, count }: { onSearch: () => void; count: number 
           Trusted local picks by time of day, budget and mood. {count} places, curated by Shivang.
         </p>
       </section>
-      <button class="searchbtn" type="button" onClick={onSearch}><IconSearch />Search a restaurant or cuisine</button>
+      <div class="herorow">
+        <button class="searchbtn" type="button" onClick={onSearch}><IconSearch />Search restaurants</button>
+        {onSpin && <button class="spinbtn" type="button" onClick={onSpin} title="Can't decide? One random pick from the list"><IconShuffle />Spin</button>}
+      </div>
     </>
   );
 }

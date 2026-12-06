@@ -25,9 +25,9 @@
 .media .chip-tl .vbadge { background: rgb(255 255 255 / 0.94); color: #1f1a17; padding: 4px 7px; border-radius: 999px; }
 .media .chip-tl .vbadge.options { color: #5c524b; }
 
-/* Narrow frames: the marks alone say pure / both; the words stay for screen readers. */
+/* Narrow frames: the mark alone, so it never runs under the rating chip; the words stay for screen readers and the sheet. */
 @container (max-width: 190px) {
-  .media .vbadge.pure .vtext, .media .vbadge.both .vtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .media .vbadge .vtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Photos: skeleton while loading, fade-in, credit, gallery */

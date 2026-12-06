@@ -135,7 +135,7 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
     <div class="detail" style={{ "--c": `var(--c-${place.section})`, "--s": `var(--s-${place.section})` } as Record<string, string>}>
       <div class="likezone" onDblClick={() => doubleTapLike(place.id, social.status === "ready")} onTouchEnd={tapLike}>
         <PlaceMedia place={place} wide artOnly gallery />
-        <div class="burst" id="burst" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></svg></div>
+        <div class="burst" id="burst" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z" /></svg></div>
       </div>
       {label && <div class="slabel">{label}</div>}
       <h2 class="sname" id="sheet-title">{place.name}</h2>
@@ -164,9 +164,12 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
       {place.note && <p class="snote">{place.note}</p>}
       {place.flag && !place.closed && <div class="sflag"><b>Good to know</b>{place.flag}</div>}
 
-      <div class="actions">
+      {/* Pinned to the bottom of the sheet until the visitor scrolls to it, so ordering is always one tap away. */}
+      <div class="orderbar">
         <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
         <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
+      </div>
+      <div class="actions">
         {place.swiggyHere !== "yes" && place.swiggyChecked && (
           <p class="linknote">
             {place.swiggyHere === "no" ? "Swiggy said it does not deliver to Manikonda" : "We could not find it on Swiggy for Manikonda"} when we checked on {new Date(place.swiggyChecked).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}. Check the app before you plan on it.

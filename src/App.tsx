@@ -183,7 +183,7 @@ export function App() {
             </button>
             {tracker.swiggy.enabled && (
               <button
-                class="trackbtn"
+                class={`trackbtn ${tracker.order ? "live" : "quiet"}`}
                 type="button"
                 onClick={() => (tracker.swiggy.connected ? (tracker.order ? setCollapsed(false) : toast("No order is on its way right now.")) : connectSwiggy())}
               >
@@ -203,12 +203,12 @@ export function App() {
               <Privacy onBack={back} />
             ) : (
               <>
-                <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} />
+                <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} onSpin={() => runPick(poolRef.current, true)} />
                 <section class="block" aria-labelledby="moods-h">
                   <header class="phead"><div><h2 id="moods-h">What's on your mind?</h2></div></header>
                   <MoodTiles moods={moods} counts={moodCounts} onPick={(m: Mood) => navigate({ view: "mood", id: m.id })} />
                 </section>
-                <Browse places={places} onOpen={openPlace} onSurprise={(pool) => { poolRef.current = pool; runPick(pool, true); }} />
+                <Browse places={places} onOpen={openPlace} poolRef={poolRef} onSurprise={(pool) => runPick(pool, true)} />
                 {isAdmin() && <ReportsAdmin onOpen={openPlace} />}
                 {social.status === "ready" && lovedPlaces.length > 0 && <PersonalRow title="Most loved" sub="What people here are liking." places={lovedPlaces} onOpen={openPlace} />}
                 {social.status === "ready" && <SayingFeed items={social.recent} onOpen={openPlace} />}

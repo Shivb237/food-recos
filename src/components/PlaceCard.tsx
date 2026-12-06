@@ -1,5 +1,7 @@
+import { useState } from "preact/hooks";
 import type { Place } from "../../shared/types";
-import { IconBookmark, IconClose } from "./Icons";
+import { IconBookmark, IconClose, IconMore } from "./Icons";
+import { toast } from "../lib/toast";
 import { PlaceMedia } from "./PlaceMedia";
 import { photoExpected } from "../lib/coverage";
 import { FEW_RATINGS, ratingCount } from "../lib/rank";
@@ -13,10 +15,11 @@ const TIER = ["", "₹", "₹₹", "₹₹₹"];
 /**
  * One place, as a card. Generated art already prints the name, cuisine and price tier,
  * so under it we show the price in words; under a photo we show the name and cuisine.
- * `onHide` adds a small "Not for me" cross, used in the main list so the app can learn what to stop showing.
+ * `onHide` adds a "⋯" menu with "Not for me", used in the main list so the app can learn what to stop showing.
  */
 export function PlaceCard({ place, onOpen, onHide }: { place: Place; onOpen: (p: Place) => void; onHide?: (p: Place) => void }) {
   const saved = useSaved().includes(place.id);
+  const [menu, setMenu] = useState(false);
   const photo = photoExpected(place);
   const meal = mealText(place);
   const meta = photo
@@ -38,7 +41,19 @@ export function PlaceCard({ place, onOpen, onHide }: { place: Place; onOpen: (p:
           {place.flag && <span class="gtk">Good to know</span>}
         </span>
       </button>
-      {onHide && <button class="hide-btn" type="button" aria-label={`Not for me: ${place.name}`} title="Not for me" onClick={() => onHide(place)}><IconClose /></button>}
+      {onHide && (
+        <>
+          <button class="more-btn" type="button" aria-label={`More options for ${place.name}`} aria-expanded={menu} onClick={() => setMenu((v) => !v)}><IconMore /></button>
+          {menu && (
+            <div class="card-menu" role="group" aria-label={`Options for ${place.name}`}>
+              <button class="cm-hide" type="button" onClick={() => { setMenu(false); onHide(place); toast(`Hidden. We'll show fewer like ${place.name}.`); }}>
+                <IconClose />Not for me
+              </button>
+              <button class="cm-cancel" type="button" onClick={() => setMenu(false)}>Cancel</button>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
