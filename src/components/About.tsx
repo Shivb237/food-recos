@@ -19,7 +19,7 @@ export function About({ onBack }: { onBack: () => void }) {
       <p>Aaj Kya is an independent guide. It is not made by, endorsed by or affiliated with Swiggy, Zomato or Google. Order buttons open those apps and sites. Restaurant photos come from Google Maps contributors and, where shown, from Swiggy, and each photo carries its credit. Ratings are labelled with their source. Prices are from delivery menus as of October 2026 and may have changed.</p>
 
       <h2>Contact</h2>
-      <p>Questions, corrections or a place to suggest: tell the person who shared this link with you.</p>
+      <p>Questions, corrections, a place to suggest, or a security or privacy concern: email shivangb237@gmail.com, or tell the person who shared this link with you.</p>
     </article>
   );
 }

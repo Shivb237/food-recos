@@ -46,9 +46,9 @@ Apply through the developer form linked from <https://mcp.swiggy.com/builders/ac
 - **Real users today:** **[numbers from Vercel Analytics]**, friends and neighbours in Manikonda, mostly on phones.
 - **Redirect URIs:** `https://[final domain]/api/swiggy/callback` (HTTPS, exact match). Development: `http://localhost:5173/api/swiggy/callback`.
 - **Static egress IP ranges:** **[decision needed: Vercel functions have no fixed outbound IP. Ask Swiggy if a gateway or Vercel's static IPs are required for a personal tool]**
-- **Security contact:** **[your email]**
+- **Security contact:** shivangb237@gmail.com (also at `/.well-known/security.txt`)
 - **Data handling and privacy declaration (paste):**
-  > We store only an encrypted sign-in token per user (up to 30 days) and nothing else from Swiggy: no orders, addresses, names or phone numbers. We read only the user's current order status. We do not use Swiggy data for analytics, advertising or model training. Users disconnect from the page footer, which deletes the token immediately. Data is processed in India. Deletion requests: **[email]**. Our curated list also holds a small snapshot of Swiggy-sourced restaurant details (thumbnail links and ratings), shown with "Swiggy" credit; we will remove these if you prefer (see question 5).
+  > We store only an encrypted sign-in token per user (up to 30 days) and nothing else from Swiggy: no orders, addresses, names or phone numbers. We read only the user's current order status. We do not use Swiggy data for analytics, advertising or model training. Users disconnect from the page footer, which deletes the token immediately. Data is processed in India. Deletion requests: shivangb237@gmail.com. Our curated list also holds a small snapshot of Swiggy-sourced restaurant details (thumbnail links and ratings), shown with "Swiggy" credit; we will remove these if you prefer (see question 5).
 - **Environments:** local development, and a private production deployment on Vercel (Mumbai).
 - **Traffic plan:** under **[N]** connected users, a few reads per session, order status polled every 30 seconds only while an order is active.
 - **MCP terms acknowledgement:** tick after reading the ground rules.
