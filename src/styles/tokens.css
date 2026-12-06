@@ -25,7 +25,7 @@
   /* Radius scale. Nested shapes use calc(outer - padding) so the curves stay concentric. */
   --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px;
   /* Motion: only transform and opacity are animated. */
-  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1); --ease-spring: cubic-bezier(0.2, 1.4, 0.4, 1);
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1); --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1); /* a small settle, not a bounce */
   --t-fast: 120ms; --t-base: 220ms; --t-slow: 400ms; --t-hero: 700ms;
 }
 @media (prefers-color-scheme: dark) {
