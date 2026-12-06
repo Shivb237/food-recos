@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["bom1"],
-  "rewrites": [{ "source": "/((?!api/|assets/|moods/|photos/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/api/swiggy/:action", "destination": "/api/swiggy?action=:action" }, { "source": "/((?!api/|assets/|moods/|photos/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
