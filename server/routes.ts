@@ -58,3 +58,4 @@ export function createRoutes(data: ServerData, env: Env = process.env, kv: KV = 
 const routes = createRoutes(bundledData);
 export const photoHandler = routes["/api/photo"]!;
 export const socialHandler = routes["/api/social"]!;
+export const swiggyRoutes = routes;
