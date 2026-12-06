@@ -16,10 +16,10 @@ export function About({ onBack }: { onBack: () => void }) {
       <p>Menus, hours and licences change. Every place has a "Something wrong with this place?" button. Reports are read by a person and wrong places are fixed or removed.</p>
 
       <h2>Not affiliated</h2>
-      <p>Aaj Kya is an independent guide. It is not made by, endorsed by or affiliated with Swiggy, Zomato or Google. Order buttons open those apps and sites. Restaurant photos come from Google Maps contributors (with credit) and, where shown, from Swiggy.</p>
+      <p>Aaj Kya is an independent guide. It is not made by, endorsed by or affiliated with Swiggy, Zomato or Google. Order buttons open those apps and sites. Restaurant photos come from Google Maps contributors and, where shown, from Swiggy, and each photo carries its credit. Ratings are labelled with their source. Prices are from delivery menus as of October 2026 and may have changed.</p>
 
       <h2>Contact</h2>
-      <p>Questions, corrections or a place to suggest: tell the person who shared this link with you.</p>
+      <p>Questions, corrections, a place to suggest, or a security or privacy concern: email shivangb237@gmail.com, or tell the person who shared this link with you.</p>
     </article>
   );
 }
@@ -37,6 +37,16 @@ export function Privacy({ onBack }: { onBack: () => void }) {
         <li><b>Your hearts, comments and reports</b> (the name you type with a comment, the text, the time).</li>
         <li><b>Saved places and recently viewed</b> stay on your device only.</li>
         <li><b>Visit counts</b> from the hosting provider's anonymous analytics, with no names.</li>
+      </ul>
+
+      <h2>If you connect Swiggy</h2>
+      <p>This is optional and only for tracking your orders. Signing in happens on Swiggy's own page; we never see your phone number or OTP.</p>
+      <ul>
+        <li><b>What we keep:</b> an encrypted sign-in token for up to 30 days, tied to a random cookie on your phone. Nothing else from Swiggy is stored: no orders, addresses, names or phone numbers.</li>
+        <li><b>What we read:</b> only your current order's status, when you open the tracker. We only read; we never place, change or cancel anything.</li>
+        <li><b>Not used for anything else:</b> no analytics, advertising or model training on Swiggy data.</li>
+        <li><b>To disconnect:</b> use "Disconnect" in the page footer. That deletes the token straight away.</li>
+        <li>Powered by Swiggy. Aaj Kya is not affiliated with Swiggy.</li>
       </ul>
 
       <h2>What we do not do</h2>
