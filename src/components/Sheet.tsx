@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { Place } from "../../shared/types";
 import { sectionById } from "../data";
-import { IconBookmark, IconClose, IconExternal, IconPin, IconShare, IconShuffle } from "./Icons";
+import { IconBookmark, IconClose, IconExternal, IconPin, IconShare, IconShuffle, IconSwap } from "./Icons";
 import { PlaceMedia } from "./PlaceMedia";
 import { VegBadge } from "./VegBadge";
 import { hasRealZomato, swiggyLink, zomatoLink } from "../lib/links";
 import { burstAt, reducedMotion } from "../lib/fx";
 import { pushRecent, toggleSaved, useSaved } from "../lib/storage";
 import { toast } from "../lib/toast";
-import { Comments, SocialBar } from "./Social";
+import { Comments, ReportProblem, SocialBar } from "./Social";
 import { PriceBand, mealText } from "./PriceBand";
 import { setLike, useSocial } from "../lib/social";
+import { recordTaste } from "../lib/taste";
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])';
 
@@ -104,7 +105,7 @@ function shareUrl(place: Place) {
 
 async function share(place: Place) {
   const url = shareUrl(place);
-  const data = { title: place.name, text: `${place.name}: Shivang's pick near Manikonda`, url };
+  const data = { title: place.name, text: `${place.name}: a pick on Aaj Kya near Manikonda`, url };
   try {
     if (navigator.share) return void (await navigator.share(data));
     await navigator.clipboard.writeText(url);
@@ -134,7 +135,7 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
     <div class="detail" style={{ "--c": `var(--c-${place.section})`, "--s": `var(--s-${place.section})` } as Record<string, string>}>
       <div class="likezone" onDblClick={() => doubleTapLike(place.id, social.status === "ready")} onTouchEnd={tapLike}>
         <PlaceMedia place={place} wide artOnly gallery />
-        <div class="burst" id="burst" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></svg></div>
+        <div class="burst" id="burst" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z" /></svg></div>
       </div>
       {label && <div class="slabel">{label}</div>}
       <h2 class="sname" id="sheet-title">{place.name}</h2>
@@ -163,15 +164,19 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
       {place.note && <p class="snote">{place.note}</p>}
       {place.flag && !place.closed && <div class="sflag"><b>Good to know</b>{place.flag}</div>}
 
+      {/* Pinned to the bottom of the sheet until the visitor scrolls to it, so ordering is always one tap away. */}
+      <div class="orderbar">
+        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
+        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener" onClick={() => recordTaste(place, "order")}>{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
+      </div>
       <div class="actions">
-        <a class="cta sw" href={swiggyLink(place)} target="_blank" rel="noopener">{place.swiggyUrl ? "Order on Swiggy" : "Find on Swiggy"}</a>
-        <a class="cta zo" href={zomatoLink(place)} target="_blank" rel="noopener">{hasRealZomato(place) ? "Order on Zomato" : "Find on Zomato"}</a>
         {place.swiggyHere !== "yes" && place.swiggyChecked && (
           <p class="linknote">
             {place.swiggyHere === "no" ? "Swiggy said it does not deliver to Manikonda" : "We could not find it on Swiggy for Manikonda"} when we checked on {new Date(place.swiggyChecked).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}. Check the app before you plan on it.
           </p>
         )}
         {(!place.swiggyUrl || !hasRealZomato(place)) && <p class="linknote">{[!place.swiggyUrl && "Swiggy", !hasRealZomato(place) && "Zomato"].filter(Boolean).join(" and ")} open{place.swiggyUrl && hasRealZomato(place) ? "" : !place.swiggyUrl && !hasRealZomato(place) ? "" : "s"} a search for this place.</p>}
+        <ReportProblem place={place} />
         {onAgain && <button class="cta again" type="button" onClick={onAgain}><IconShuffle />Pick another</button>}
         <div class="subactions">
           <button
@@ -180,11 +185,12 @@ export function PlaceDetail({ place, label, onAgain }: { place: Place; label?: s
             aria-pressed={saved}
             onClick={(e) => {
               const on = toggleSaved(place.id);
+              if (on) recordTaste(place, "save");
               toast(on ? "Saved to your list" : "Removed from your list");
               if (on) burstAt(e.currentTarget, { n: 18, spread: 0.8 });
             }}
           >
-            <IconBookmark filled={saved} />{saved ? "Saved" : "Save for later"}
+            <IconSwap active={saved} off={<IconBookmark />} on={<IconBookmark filled />} />{saved ? "Saved" : "Save for later"}
           </button>
           <button class="subbtn" type="button" onClick={() => share(place)}><IconShare />Share</button>
           {place.googleMapsUrl && <a class="subbtn" href={place.googleMapsUrl} target="_blank" rel="noopener"><IconPin />Map<IconExternal /></a>}

@@ -24,7 +24,7 @@ export function Rail({ children, label }: { children: ComponentChildren; label: 
   return (
     <div class="railwrap">
       <button class="arrow prev" type="button" aria-label={`${label}: scroll left`} disabled={edge.start} onClick={() => scroll(-1)}><IconArrow dir="left" /></button>
-      <div class="rail" ref={ref} onScroll={sync} role="list" aria-label={label}>{children}</div>
+      <div class="rail" ref={ref} data-start={edge.start} data-end={edge.end} onScroll={sync} role="list" aria-label={label}>{children}</div>
       <button class="arrow next" type="button" aria-label={`${label}: scroll right`} disabled={edge.end} onClick={() => scroll(1)}><IconArrow dir="right" /></button>
     </div>
   );

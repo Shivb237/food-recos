@@ -5,23 +5,25 @@ import { StickerDefs } from "./cards/stickers";
 import { Hero } from "./components/Hero";
 import { ListView, type ListProps } from "./components/ListView";
 import { MoodTiles } from "./components/MoodTiles";
-import { NowCard } from "./components/NowCard";
+import { About, Privacy } from "./components/About";
+import { Browse } from "./components/Browse";
+import { OrderTracker } from "./components/OrderTracker";
 import { PersonalRow, SectionBlock } from "./components/Blocks";
 import { PlaceDetail, RollingView, SheetShell } from "./components/Sheet";
 import { burstAt, reducedMotion } from "./lib/fx";
 import { pickRandom } from "./lib/pick";
-import { PICK_SLOTS, SLOT_LABEL, type PickSlot, slotAt, suitsSlot } from "./lib/slot";
-import { BANDS, BAND_LABEL, type PriceBand } from "../shared/price";
 import { type HistoryState, type Route, useLocationState } from "./lib/router";
 import { buildIndex, searchPlaces } from "./lib/search";
 import { clearRecent, useRecent, useSaved } from "./lib/storage";
+import { recordTaste } from "./lib/taste";
+import { connectSwiggy, disconnectSwiggy, initSwiggy, setCollapsed, startDemoOrder, useTracker } from "./lib/tracker";
 import { toast, useToast } from "./lib/toast";
-import { startSocial, useSocial } from "./lib/social";
-import { SayingFeed } from "./components/Social";
+import { isAdmin, startSocial, useSocial } from "./lib/social";
+import { ReportsAdmin, SayingFeed } from "./components/Social";
 import { MOOD_CREDITS, pexelsPage } from "./moodCredits";
 import "./styles/app.css";
 
-const SITE = "Shivang's Manikonda Picks";
+const SITE = "Aaj Kya";
 
 interface PickState {
   /** The place currently flashing by while shuffling; null once landed. */
@@ -34,7 +36,11 @@ export function App() {
   const saved = useSaved();
   const recent = useRecent();
   const social = useSocial();
+  const tracker = useTracker();
   useEffect(() => startSocial(), []);
+  useEffect(() => void initSwiggy(), []);
+  // /?demo=order starts a scripted live order, to show the tracking screen.
+  useEffect(() => { if (new URLSearchParams(location.search).get("demo") === "order") startDemoOrder("Box8 Desi Meals"); }, []);
   const toastMsg = useToast();
   const index = useMemo(() => buildIndex(places, moods, sections), []);
   const moodCounts = useMemo(
@@ -48,13 +54,7 @@ export function App() {
   const lastPick = useRef<string | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [pick, setPick] = useState<PickState | null>(null);
-  const [pickBand, setPickBand] = useState<PriceBand | null>(null);
-  const [pickSlot, setPickSlot] = useState<PickSlot | null>(() => slotAt(new Date().getHours()));
-  const [pickLight, setPickLight] = useState(false);
-  const slotRow = useRef<HTMLDivElement>(null);
-  const [editing, setEditing] = useState(false);
-  const [nowIdx, setNowIdx] = useState(0);
-  const homePool = places.filter((p) => !p.closed && p.swiggyHere !== "no" && (!pickBand || p.priceBand === pickBand) && (!pickSlot || suitsSlot(p, pickSlot)) && (!pickLight || p.light));
+  const poolRef = useRef<Place[]>(places);
 
   const place = loc.place ? placeById.get(loc.place) ?? null : null;
   const sheetOpen = !!place || !!pick?.rolling;
@@ -66,7 +66,7 @@ export function App() {
   };
   const goHome = () => go({ route: { view: "home" }, place: null }, "replace", {});
   const back = () => ((history.state as HistoryState | null)?.nav ? history.back() : goHome());
-  const openPlace = (p: Place) => go({ route: locRef.current.route, place: p.id }, "push", { sheet: true });
+  const openPlace = (p: Place) => (recordTaste(p, "open"), go({ route: locRef.current.route, place: p.id }, "push", { sheet: true }));
 
   const routeKey = JSON.stringify(loc.route.view === "search" ? { view: "search" } : loc.route);
   useLayoutEffect(() => {
@@ -156,6 +156,8 @@ export function App() {
       onBack: back, onOpen: openPlace, onPick: (pool) => runPick(pool, true),
     };
   }
+  if (route.view === "about") docTitle = `About · ${SITE}`;
+  else if (route.view === "privacy") docTitle = `Privacy · ${SITE}`;
   useEffect(() => { document.title = place ? `${place.name} · ${SITE}` : docTitle; }, [docTitle, place]);
 
   const [scrolled, setScrolled] = useState(false);
@@ -165,15 +167,6 @@ export function App() {
     return () => removeEventListener("scroll", on);
   }, []);
 
-  const matches = [...homePool].sort((a, b) => Number(b.swiggyHere === "yes") - Number(a.swiggyHere === "yes") || (b.rating?.value ?? 0) - (a.rating?.value ?? 0)).slice(0, 10);
-  const nowPlace = matches.length ? matches[nowIdx % matches.length]! : null;
-  useEffect(() => setNowIdx(0), [pickSlot, pickLight, pickBand]);
-  // The chosen meal can sit off-screen in the sideways row, so bring it into view.
-  useEffect(() => {
-    const row = slotRow.current;
-    const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (row && on) row.scrollLeft = on.offsetLeft - 20;
-  }, [pickSlot, route.view, editing]);
   const lovedPlaces = Object.entries(social.likes).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
     .map(([id]) => placeById.get(id)).filter((p): p is Place => !!p);
   const savedPlaces = saved.map((id) => placeById.get(id)).filter((p): p is Place => !!p);
@@ -186,8 +179,17 @@ export function App() {
         <header class={`topbar ${scrolled ? "scrolled" : ""}`}>
           <div class={`wrap ${route.view === "home" ? "" : "wide"}`}>
             <button class="brand" type="button" onClick={() => { if (route.view !== "home") goHome(); else scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }} title="Back to home">
-              <i aria-hidden="true">S</i>Shivang's picks
+              <i aria-hidden="true">?</i>Aaj Kya
             </button>
+            {tracker.swiggy.enabled && (
+              <button
+                class={`trackbtn ${tracker.order ? "live" : "quiet"}`}
+                type="button"
+                onClick={() => (tracker.swiggy.connected ? (tracker.order ? setCollapsed(false) : toast("No order is on its way right now.")) : connectSwiggy())}
+              >
+                {tracker.swiggy.connected ? "Track my order" : "Connect Swiggy"}
+              </button>
+            )}
           </div>
         </header>
 
@@ -195,41 +197,19 @@ export function App() {
           <main>
             {list ? (
               <ListView {...list} />
+            ) : route.view === "about" ? (
+              <About onBack={back} />
+            ) : route.view === "privacy" ? (
+              <Privacy onBack={back} />
             ) : (
               <>
-                <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} />
-                <section class="block now" aria-labelledby="now-h">
-                  <header class="phead"><div><h2 id="now-h">{pickSlot === "late" ? "Late night?" : pickSlot ? `For ${SLOT_LABEL[pickSlot].toLowerCase()}` : "What now?"}</h2></div></header>
-                  {nowPlace ? (
-                    <NowCard place={nowPlace} lead={[pickLight ? "Light" : null, pickBand ? BAND_LABEL[pickBand] : null].filter((x): x is string => !!x)} onOpen={openPlace} onAnother={() => setNowIdx((i) => i + 1)} />
-                  ) : (
-                    <p class="now-empty">Nothing fits all of that. Try a different time or loosen a filter.</p>
-                  )}
-                  <button class="now-change" type="button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
-                    {editing ? "Done" : "Change time, budget or lightness"}
-                  </button>
-                  {editing && (
-                    <div class="now-panel">
-                      <div class="chips" role="group" aria-label="When are you eating?" ref={slotRow}>
-                        {PICK_SLOTS.map((s) => (
-                          <button key={s} class="chip" data-slot={s} type="button" aria-pressed={pickSlot === s} onClick={() => setPickSlot(pickSlot === s ? null : s)}>{SLOT_LABEL[s]}</button>
-                        ))}
-                      </div>
-                      <div class="chips" role="group" aria-label="Budget and lightness">
-                        <button class="chip" type="button" aria-pressed={pickLight} onClick={() => setPickLight(!pickLight)}>Keep it light</button>
-                        {BANDS.map((b) => (
-                          <button key={b} class="chip" type="button" aria-pressed={pickBand === b} onClick={() => setPickBand(pickBand === b ? null : b)}>{BAND_LABEL[b]}</button>
-                        ))}
-                      </div>
-                      <button class="now-change" type="button" onClick={() => runPick(homePool, true)}>Surprise me instead</button>
-                    </div>
-                  )}
-                </section>
-                {matches.length > 1 && <PersonalRow title="More like this" sub={pickSlot === "late" ? "Many places close by 11. Check the app that it is open." : "Best rated first."} places={matches.filter((p) => p !== nowPlace)} onOpen={openPlace} />}
+                <Hero count={places.length} onSearch={() => navigate({ view: "search", q: "" })} onSpin={() => runPick(poolRef.current, true)} />
                 <section class="block" aria-labelledby="moods-h">
-                  <header class="phead"><div><h2 id="moods-h">What are you craving?</h2></div></header>
+                  <header class="phead"><div><h2 id="moods-h">What's on your mind?</h2></div></header>
                   <MoodTiles moods={moods} counts={moodCounts} onPick={(m: Mood) => navigate({ view: "mood", id: m.id })} />
                 </section>
+                <Browse places={places} onOpen={openPlace} poolRef={poolRef} onSurprise={(pool) => runPick(pool, true)} />
+                {isAdmin() && <ReportsAdmin onOpen={openPlace} />}
                 {social.status === "ready" && lovedPlaces.length > 0 && <PersonalRow title="Most loved" sub="What people here are liking." places={lovedPlaces} onOpen={openPlace} />}
                 {social.status === "ready" && <SayingFeed items={social.recent} onOpen={openPlace} />}
                 {savedPlaces.length > 0 && <PersonalRow title="Saved by you" sub="Your shortlist, on this device." places={savedPlaces} onOpen={openPlace} />}
@@ -242,7 +222,15 @@ export function App() {
             )}
           </main>
           <footer class="footer">
-            <b>Curated by Shivang · Manikonda, Hyderabad</b>
+            <b>Aaj Kya · Manikonda edition · Curated by Shivang</b>
+            <nav class="footlinks" aria-label="About and privacy">
+              <button class="linklike" type="button" onClick={() => navigate({ view: "about" })}>About</button>
+              <button class="linklike" type="button" onClick={() => navigate({ view: "privacy" })}>Privacy</button>
+              {tracker.swiggy.enabled && (tracker.swiggy.connected
+                ? <button class="linklike" type="button" onClick={() => void disconnectSwiggy()}>Swiggy connected. Disconnect</button>
+                : <button class="linklike" type="button" onClick={connectSwiggy}>Connect Swiggy to track orders</button>)}
+            </nav>
+            <span>Independent guide. Not affiliated with Swiggy, Zomato or Google.</span>
             <span>Ratings are from Google Maps unless marked Swiggy. Prices from Google, Swiggy or EazyDiner, October 2026. They change, so check the app.</span>
             <span>Photos are from Google Maps contributors, shown with their credit, or are generated for places without one.</span>
             <span>Green mark: pure veg. Green and brown: serves veg and non-veg. "Veg options": veg dishes available, not confirmed pure veg.</span>
@@ -263,12 +251,13 @@ export function App() {
             <PlaceDetail
               place={place}
               label={pick?.landed && lastPick.current === place.id ? "Tonight, try" : null}
-              onAgain={pick?.landed && lastPick.current === place.id ? () => runPick(homePool, false) : undefined}
+              onAgain={pick?.landed && lastPick.current === place.id ? () => runPick(poolRef.current, false) : undefined}
             />
           ) : null}
         </SheetShell>
       )}
 
+      <OrderTracker />
       {toastMsg && <div class="toast" role="status">{toastMsg}</div>}
     </>
   );

@@ -157,3 +157,27 @@ describe("safety", () => {
     expect((await call(h, A)).status).toBe(503);
   });
 });
+
+describe("problem reports", () => {
+  const report = (h: ReturnType<typeof make>, device: string, kind = "closed", place = "salt") => call(h, device, { body: { action: "report", place, kind } });
+  it("counts one report per phone per place, and shows the count in the summary", async () => {
+    const h = make();
+    expect((await (await report(h, A)).json()).already).toBeUndefined();
+    expect((await (await report(h, A)).json()).already).toBe(true);
+    await report(h, B);
+    expect((await (await call(h, A)).json()).reportCounts).toEqual({ salt: 2 });
+  });
+  it("rejects an unknown kind and lets only the admin read or clear the list", async () => {
+    const h = make();
+    expect((await report(h, A, "spam")).status).toBe(400);
+    await report(h, A);
+    expect((await call(h, A, { qs: "?reports=1" })).status).toBe(403);
+    const list = await (await call(h, A, { qs: "?reports=1", admin: "boss-token-123" })).json();
+    expect(list.reports).toHaveLength(1);
+    expect(JSON.stringify(list)).not.toContain(A);
+    expect((await call(h, A, { body: { action: "dismiss-reports", place: "salt" } })).status).toBe(403);
+    expect((await call(h, A, { body: { action: "dismiss-reports", place: "salt" }, admin: "boss-token-123" })).status).toBe(200);
+    expect((await (await call(h, A)).json()).reportCounts).toEqual({});
+    expect((await (await call(h, A, { qs: "?reports=1", admin: "boss-token-123" })).json()).reports).toHaveLength(0);
+  });
+});

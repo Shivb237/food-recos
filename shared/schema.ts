@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SECTION_IDS, SLOTS, VEG_KINDS } from "./types";
+import { SECTION_IDS, SLOTS, STYLES, VEG_KINDS } from "./types";
 import { BANDS, BAND_TIER, bandFor } from "./price";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug must be lowercase-with-dashes");
@@ -20,6 +20,7 @@ export const placeSchema = z.object({
   moods: z.array(z.string()),
   slots: z.array(z.enum(SLOTS)),
   light: z.boolean(),
+  styles: z.array(z.enum(STYLES)),
   swiggyHere: z.enum(["yes", "no", "unsure"]),
   swiggyImage: siteUrl(/^media-assets\.swiggy\.com$/, "Swiggy image"),
   swiggyChecked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
@@ -68,6 +69,7 @@ export function crossCheck(file: z.infer<typeof placesFileSchema>): { errors: st
     seen.add(p.id);
     if (!sectionIds.has(p.section)) errors.push(`${p.id}: unknown section ${p.section}`);
     for (const m of p.moods) if (!moodIds.has(m)) errors.push(`${p.id}: unknown mood "${m}"`);
+    if (!p.styles.length) warnings.push(`${p.id}: no food styles (it will not be learned from or categorised)`);
     if (!p.slots.length) warnings.push(`${p.id}: no meal slots (it will never come up in "What now?")`);
     if (!p.cuisine) warnings.push(`${p.id}: no cuisine (card will say "Delivery favourite")`);
     if (p.closed && !p.flag) warnings.push(`${p.id}: closed but has no "Good to know" text`);

@@ -68,9 +68,9 @@ p{font:600 29px/1.35 Figtree;color:#6e655e;max-width:600px}
 .art svg{position:absolute;inset:0}
 </style>${FILTER}
 <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
-<div class="wrap"><div class="left"><div class="brand"><i>S</i>Shivang's picks</div>
-<div><h1>What should you <span>order today?</span></h1></div>
-<p>Shivang's go-to places around Manikonda, Hyderabad. One tap to order.</p></div>
+<div class="wrap"><div class="left"><div class="brand"><i>?</i>Aaj Kya</div>
+<div><h1>Aaj kya <span>order karein?</span></h1></div>
+<p>What should you order today? Trusted local picks, decided by time, budget and mood. Manikonda edition.</p></div>
 <div class="art"><div class="card"></div>${ogStickers}</div></div>`;
 shot("og", og, 1200, 630, join(root, "public/og.png"));
 

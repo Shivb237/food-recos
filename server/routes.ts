@@ -6,6 +6,7 @@ import { kvFromEnv, type KV } from "./kv";
 import { memoryRedis, upstashFromEnv, type Redis } from "./redis";
 import { createSocialHandler } from "./social";
 import { createPhotoHandler, type PhotoDeps } from "./photo";
+import { createSwiggyRoutes } from "./swiggy";
 
 type Env = Record<string, string | undefined>;
 type Route = (req: Request) => Promise<Response>;
@@ -44,7 +45,14 @@ export function createRoutes(data: ServerData, env: Env = process.env, kv: KV = 
     validPlaces: new Set((placesFile as { places: { id: string }[] }).places.map((p) => p.id)),
     adminToken: env.ADMIN_TOKEN || undefined,
   });
-  return { "/api/photo": photo, "/api/social": social };
+  // "Connect Swiggy" is off unless SWIGGY_LIVE=1 (Swiggy production access is invite-only; localhost works without approval).
+  const swiggy = createSwiggyRoutes({
+    redis,
+    enabled: env.SWIGGY_LIVE === "1",
+    secret: env.SESSION_SECRET || (env.VERCEL ? "" : "local-dev-only-secret-change-me"),
+    origin: env.SITE_URL || undefined,
+  });
+  return { "/api/photo": photo, "/api/social": social, ...swiggy };
 }
 
 const routes = createRoutes(bundledData);

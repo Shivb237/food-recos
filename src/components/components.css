@@ -1,17 +1,17 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .vmark { flex: none; width: 14px; height: 14px; border: 1.6px solid; border-radius: 2px; display: inline-grid; place-items: center; background: #fff; }
-.vmark.veg { border-color: #0f8a3c; }
-.vmark.veg::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #0f8a3c; }
-.vmark.nonveg { border-color: #8b3a12; }
-.vmark.nonveg::after { content: ""; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid #8b3a12; }
+.vmark.veg { border-color: var(--veg); }
+.vmark.veg::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--veg); }
+.vmark.nonveg { border-color: var(--nonveg); }
+.vmark.nonveg::after { content: ""; width: 8px; height: 7px; background: var(--nonveg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
 .vbadge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .vbadge.options { color: var(--muted); }
 .vleaf { width: 14px; height: 14px; flex: none; }
 
-.rchip { background: #17753f; color: #fff; border-radius: 6px; padding: 3px 6px; font-size: 11.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.rchip.mid { background: #8f5f00; }
+.rchip { background: var(--rating); color: var(--on-photo); border-radius: 6px; padding: 3px 6px; font-size: 11.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.rchip.mid { background: var(--rating-mid); }
 
 /* Chips that float over a photo or generated art */
 .media { container-type: inline-size; position: relative; border-radius: 18px; overflow: hidden; background: var(--soft); aspect-ratio: 4 / 3; }
@@ -22,12 +22,12 @@
 .media .chip-tl, .media .chip-tr { position: absolute; top: 8px; z-index: 3; }
 .media .chip-tl { left: 8px; }
 .media .chip-tr { right: 8px; }
-.media .chip-tl .vbadge { background: rgb(255 255 255 / 0.94); color: #1f1a17; padding: 4px 7px; border-radius: 999px; }
-.media .chip-tl .vbadge.options { color: #5c524b; }
+.media .chip-tl .vbadge { background: rgb(255 255 255 / 0.94); color: var(--on-photo-ink); padding: 4px 7px; border-radius: 999px; }
+.media .chip-tl .vbadge.options { color: var(--on-photo-muted); }
 
-/* Narrow frames: the marks alone say pure / both; the words stay for screen readers. */
+/* Narrow frames: the mark alone, so it never runs under the rating chip; the words stay for screen readers and the sheet. */
 @container (max-width: 190px) {
-  .media .vbadge.pure .vtext, .media .vbadge.both .vtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .media .vbadge .vtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Photos: skeleton while loading, fade-in, credit, gallery */
@@ -43,5 +43,5 @@
 .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dots { position: absolute; left: 0; right: 0; bottom: 11px; z-index: 4; display: flex; justify-content: flex-end; padding-right: 14px; gap: 5px; pointer-events: none; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.55); box-shadow: 0 0 3px rgb(0 0 0 / 0.4); }
-.dots i.on { background: #fff; width: 16px; border-radius: 3px; }
+.dots i.on { background: var(--on-photo); width: 16px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { .skeleton, .media .photo { animation: none; } }

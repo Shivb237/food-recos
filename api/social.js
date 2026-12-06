@@ -508,6 +508,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "bihari",
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/24/278c742e-e014-480c-961d-0e9570c0e583_1121944.JPG",
@@ -544,6 +548,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/zrf56ae3jgjt9qpvh7je",
@@ -583,6 +590,9 @@ var places_default = {
         "snack"
       ],
       light: false,
+      styles: [
+        "snacks"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/8/27/06ecb709-a81d-47f9-87ed-0a0239a10125_1431290.jpg",
@@ -623,6 +633,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -660,6 +673,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north",
+        "snacks"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -702,6 +719,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south",
+        "healthy"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/3/7ecf230d-2c03-498a-8ecd-eda4a3ef2f69_837591.JPG",
@@ -741,6 +762,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -782,6 +806,11 @@ var places_default = {
         "lunch"
       ],
       light: false,
+      styles: [
+        "north",
+        "snacks",
+        "sweets"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/9/26/993a0afa-aa71-4133-967d-207aafc95413_315510.jpg",
@@ -819,6 +848,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north",
+        "biryani"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/6/19/10ca7c1a-e539-4b5a-9028-bbef2165974b_1393000.JPG",
@@ -855,6 +888,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "snacks"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/12/8/76415cda-2e00-404f-a1b3-baee9d96c6f1_383437.JPG",
@@ -890,6 +926,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "andhra",
+        "biryani"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/ymiu9cp97z3tow0kknlv",
@@ -929,6 +969,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north",
+        "biryani"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/9/19/ed8a54b2-df36-4d0b-817c-204a6e78d564_1201186.JPG",
@@ -969,6 +1013,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "biryani"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1009,6 +1056,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1049,6 +1099,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "no",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1089,6 +1142,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/9a8b62ab2df4b87716737966e46e5ad8",
@@ -1129,6 +1185,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1168,6 +1227,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1210,6 +1272,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north",
+        "snacks"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1249,6 +1315,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy",
+        "global"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1284,6 +1354,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/c2850076a34df7d0c4845dfc6cb24cf4",
@@ -1320,6 +1393,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy",
+        "global"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/7/28/a79a1d6a-78f2-44e0-aebc-7cda24f4b983_1271502.jpg",
@@ -1359,6 +1436,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/662ac1b8ddc2b220e9b25634bd8377ca",
@@ -1399,6 +1479,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "global"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/9/3/7207908c-30a7-4a63-92f4-cd19acee8755_854584.jpg",
@@ -1439,6 +1522,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy",
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/1/21/89cda866-88f1-44d8-859b-33fbf9f527cd_541933.JPG",
@@ -1479,6 +1566,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy",
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1515,6 +1606,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "bihari",
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1555,6 +1650,10 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "bihari",
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/6/21/3dc362f4-b427-4929-bbd6-bb37162b5622_904090.ss.jpg",
@@ -1593,6 +1692,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/4/23/a2e074a4-702f-4caa-aa8c-b59716e78de0_112603.JPG",
@@ -1634,6 +1736,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/pf1wtqvhveardvtepbte",
@@ -1675,6 +1780,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/egslhjcyb9wto9dbze7m",
@@ -1715,6 +1823,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/aba45375462798eb6c7727b639f893db",
@@ -1750,6 +1861,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/26/2c8c0ac2-142a-4fc7-b2e5-4d5ee07aa345_383435.jpg",
@@ -1791,6 +1905,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "snacks"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1829,6 +1946,11 @@ var places_default = {
         "snack"
       ],
       light: false,
+      styles: [
+        "andhra",
+        "sweets",
+        "snacks"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -1869,6 +1991,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/a36140e031f305c283af673d9a59e2be",
@@ -1911,6 +2036,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/23/ec3a13f1-17c1-4d93-9297-e7612ae165bc_1240731.jpg",
@@ -1952,6 +2080,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/7/10/be9ec52f-3dfa-4e4d-b149-801a4bf295cc_1142228.jpg",
@@ -1993,6 +2124,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2034,6 +2168,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2075,6 +2212,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2115,6 +2255,9 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "south"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2156,6 +2299,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "south"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/4/15/e79470b4-c4c9-433e-870b-f141aac70ea0_1364381.jpg",
@@ -2197,6 +2343,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/cgqxbmjfubvg4vkjejli",
@@ -2236,6 +2385,10 @@ var places_default = {
         "dinner"
       ],
       light: true,
+      styles: [
+        "healthy",
+        "north"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2277,6 +2430,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "global"
+      ],
       swiggyHere: "unsure",
       swiggyChecked: "2026-12-02",
       swiggyImage: null,
@@ -2318,6 +2474,9 @@ var places_default = {
         "dinner"
       ],
       light: false,
+      styles: [
+        "north"
+      ],
       swiggyHere: "yes",
       swiggyChecked: "2026-12-02",
       swiggyImage: "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2024/11/25/75427f09-f0e3-49d5-9fb2-704b127ecce4_687781.jpg",
@@ -2639,6 +2798,13 @@ function memoryRedis(now = Date.now) {
         if (ttl !== void 0) expires.set(k, ttl);
         return next;
       }
+      case "GET":
+        return peek(k, "string") ?? null;
+      case "SET":
+        data.set(k, { type: "string", v: String(a[0]) });
+        expires.delete(k);
+        if (String(a[1] ?? "").toUpperCase() === "EX") expires.set(k, now() + int(a[2]) * 1e3);
+        return "OK";
       case "EXPIRE":
         if (!live(k)) return 0;
         expires.set(k, now() + int(a[0]) * 1e3);
@@ -2727,6 +2893,9 @@ var WRITES_PER_MINUTE = 30;
 var WRITES_PER_MINUTE_PER_IP = 90;
 var READS_PER_MINUTE_PER_IP = 90;
 var MINE_TTL_SECONDS = 180 * 86400;
+var REPORT_KINDS = ["closed", "not-delivering", "wrong-info"];
+var MAX_REPORTS = 200;
+var REPORT_COOLDOWN_SECONDS = 14 * 86400;
 var NAME_MAX = 40;
 var TEXT_MAX = 280;
 var DEVICE = /^[A-Za-z0-9_-]{16,64}$/;
@@ -2762,11 +2931,17 @@ function createSocialHandler(deps) {
     const url = new URL(req.url);
     const ip = (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
     const minute = Math.floor(now() / 6e4);
+    const admin = !!deps.adminToken && sameSecret(req.headers.get("x-admin") ?? "", deps.adminToken);
     try {
       if (req.method === "GET") {
         const readKey = `rlr:${await fingerprint(ip)}:${minute}`;
         const [reads] = await redis.pipeline([["INCR", readKey], ["EXPIRE", readKey, 90]]);
         if (Number(reads) > READS_PER_MINUTE_PER_IP) return json({ error: "slow down a little" }, 429);
+        if (url.searchParams.get("reports")) {
+          if (!admin) return json({ error: "admin only" }, 403);
+          const raw = await run(redis, "LRANGE", "reports", 0, MAX_REPORTS - 1);
+          return json({ reports: raw.map((r) => parse(r)).filter((r) => !!r).map((r) => ({ place: r.p, kind: r.k, t: r.t })) });
+        }
         const place2 = url.searchParams.get("place");
         if (place2) {
           if (!deps.validPlaces.has(place2)) return json({ error: "unknown place" }, 404);
@@ -2774,16 +2949,18 @@ function createSocialHandler(deps) {
           const comments = raw.map((r) => parse(r)).filter((c) => !!c).map((c) => ({ id: c.id, name: c.n, text: c.x, t: c.t, mine: !!me && c.o === me }));
           return json({ comments });
         }
-        const [likes, counts, mine, recent] = await redis.pipeline([
+        const [likes, counts, mine, recent, reported] = await redis.pipeline([
           ["HGETALL", "likes:count"],
           ["HGETALL", "comments:count"],
           me ? ["SMEMBERS", `mine:${me}`] : ["SMEMBERS", "mine:nobody"],
-          ["LRANGE", "recent", 0, 4]
+          ["LRANGE", "recent", 0, 4],
+          ["HGETALL", "reports:count"]
         ]);
         const positive = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Number(v)]).filter(([, v]) => v > 0));
         return json({
           likes: positive(toObject(likes)),
           commentCounts: positive(toObject(counts)),
+          reportCounts: positive(toObject(reported)),
           mine: me ? mine : [],
           recent: recent.map((r) => parse(r)).filter((c) => !!c).map((c) => ({ id: c.id, place: c.p, name: c.n, text: c.x, t: c.t, mine: !!me && c.o === me }))
         });
@@ -2807,9 +2984,9 @@ function createSocialHandler(deps) {
       }
       if (body.action === "comment") {
         const name = cleanLine(body.name).slice(0, NAME_MAX);
-        const text = cleanText(body.text).slice(0, TEXT_MAX);
-        if (!name || !text) return json({ error: "a name and a comment are needed" }, 400);
-        const item = { id: newId(), n: name, x: text, t: now(), o: me };
+        const text2 = cleanText(body.text).slice(0, TEXT_MAX);
+        if (!name || !text2) return json({ error: "a name and a comment are needed" }, 400);
+        const item = { id: newId(), n: name, x: text2, t: now(), o: me };
         const recent = { ...item, p: place };
         const [length] = await redis.pipeline([
           ["LPUSH", `comments:${place}`, JSON.stringify(item)],
@@ -2819,14 +2996,37 @@ function createSocialHandler(deps) {
           ["LTRIM", "recent", 0, MAX_RECENT - 1]
         ]);
         if (Number(length) > MAX_COMMENTS_PER_PLACE) await run(redis, "HINCRBY", "comments:count", place, -1);
-        return json({ ok: true, comment: { id: item.id, name, text, t: item.t, mine: true } });
+        return json({ ok: true, comment: { id: item.id, name, text: text2, t: item.t, mine: true } });
+      }
+      if (body.action === "report") {
+        const kind = REPORT_KINDS.find((k) => k === body.kind);
+        if (!kind) return json({ error: "bad request" }, 400);
+        const key = `rptd:${me}:${place}`;
+        const [seen] = await redis.pipeline([["INCR", key], ["EXPIRE", key, REPORT_COOLDOWN_SECONDS]]);
+        if (Number(seen) > 1) return json({ ok: true, already: true });
+        const item = { p: place, k: kind, t: now(), o: me };
+        await redis.pipeline([
+          ["LPUSH", "reports", JSON.stringify(item)],
+          ["LTRIM", "reports", 0, MAX_REPORTS - 1],
+          ["HINCRBY", "reports:count", place, 1]
+        ]);
+        return json({ ok: true });
+      }
+      if (body.action === "dismiss-reports") {
+        if (!admin) return json({ error: "admin only" }, 403);
+        const [all, counts] = await redis.pipeline([["LRANGE", "reports", 0, -1], ["HGETALL", "reports:count"]]);
+        const mine = all.filter((r) => parse(r)?.p === place);
+        await redis.pipeline([
+          ...mine.map((r) => ["LREM", "reports", 1, r]),
+          ["HINCRBY", "reports:count", place, -(Number(toObject(counts)[place]) || 0)]
+        ]);
+        return json({ ok: true });
       }
       if (body.action === "delete") {
         const [all, recentAll] = await redis.pipeline([["LRANGE", `comments:${place}`, 0, -1], ["LRANGE", "recent", 0, -1]]);
         const raw = all.find((r) => parse(r)?.id === body.id);
         if (!raw) return json({ error: "no such comment" }, 404);
         const owner = parse(raw).o;
-        const admin = !!deps.adminToken && sameSecret(req.headers.get("x-admin") ?? "", deps.adminToken);
         if (owner !== me && !admin) return json({ error: "not yours to delete" }, 403);
         const rawRecent = recentAll.find((r) => parse(r)?.id === body.id);
         await redis.pipeline([
@@ -2870,8 +3070,8 @@ function orderByPicks(list, picks) {
   return [...first, ...rest].map((i) => list[i]);
 }
 async function refused(res) {
-  const text = res.status === 429 ? await res.text().catch(() => "") : "";
-  return { ok: false, status: res.status, daily: /per.?day/i.test(text) };
+  const text2 = res.status === 429 ? await res.text().catch(() => "") : "";
+  return { ok: false, status: res.status, daily: /per.?day/i.test(text2) };
 }
 async function fetchPhotoRefs(doFetch, key, placeId) {
   try {
@@ -2965,6 +3165,241 @@ function createPhotoHandler(deps) {
   };
 }
 
+// shared/tracking.ts
+var TITLE = {
+  confirmed: "Order confirmed",
+  preparing: "Preparing your food",
+  picked_up: "Out for delivery",
+  delivered: "Delivered. Enjoy!",
+  cancelled: "Order cancelled"
+};
+var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+var text = (v, max = 120) => typeof v === "string" ? v.trim().slice(0, max) : "";
+function fromSwiggy(o) {
+  const orderId = text(o.orderId, 40);
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(orderId)) return null;
+  const progress = Math.round(clamp(Number(o.progressPercentage) || 0, 0, 100));
+  const raw = text(o.orderStatus).toLowerCase();
+  const status = /cancel/.test(raw) ? "cancelled" : raw === "delivered" || progress >= 100 ? "delivered" : /picked|out_for|out for|on_the_way|dispatch/.test(raw) ? "picked_up" : progress < 20 ? "confirmed" : progress < 55 ? "preparing" : "picked_up";
+  return {
+    orderId,
+    restaurant: text(o.subtitle) || "Your order",
+    status,
+    title: text(o.title) || TITLE[status],
+    etaText: status === "delivered" || status === "cancelled" ? null : text(o.etaText, 30) || null,
+    progress,
+    trackUrl: `https://www.swiggy.com/track-order/${orderId}`,
+    demo: false
+  };
+}
+var pollSecondsFrom = (v) => Math.max(15, parseInt(String(v ?? ""), 10) || 30);
+
+// server/swiggy.ts
+var AUTH = "https://mcp.swiggy.com/auth";
+var FOOD = "https://mcp.swiggy.com/food";
+var COOKIE = "aajkya_sid";
+var SESSION_SECONDS = 30 * 86400;
+var b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+var unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+var randomId = (bytes = 24) => b64u(crypto.getRandomValues(new Uint8Array(bytes)));
+async function pkce() {
+  const verifier = randomId(48);
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  return { verifier, challenge: b64u(new Uint8Array(hash)) };
+}
+var aesKey = async (secret) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function seal(secret, value) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(secret), new TextEncoder().encode(JSON.stringify(value))));
+  return b64u(new Uint8Array([...iv, ...body]));
+}
+async function unseal(secret, sealed) {
+  try {
+    const all = unb64u(sealed);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, await aesKey(secret), all.slice(12));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch {
+    return null;
+  }
+}
+function parseMcp(body, contentType, id) {
+  try {
+    if (!contentType.includes("text/event-stream")) return JSON.parse(body);
+    for (const line of body.split(/\r?\n/)) {
+      if (!line.startsWith("data:")) continue;
+      const msg = JSON.parse(line.slice(5));
+      if (msg.id === id) return msg;
+    }
+  } catch {
+  }
+  return null;
+}
+var Unauthorized = class extends Error {
+};
+var json3 = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers } });
+var sameSecret2 = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | c.charCodeAt(0) ^ b.charCodeAt(i), 0) === 0;
+function createSwiggyRoutes(deps) {
+  const f = deps.fetchImpl ?? fetch;
+  const now = deps.now ?? Date.now;
+  const on = deps.enabled && !!deps.redis && deps.secret.length >= 16;
+  const redis = deps.redis;
+  const sidOf = (req) => {
+    const m = new RegExp(`(?:^|;\\s*)${COOKIE}=([A-Za-z0-9_-]{20,64})`).exec(req.headers.get("cookie") ?? "");
+    return m ? m[1] : null;
+  };
+  const load = async (sid) => {
+    const raw = await run(redis, "GET", `sw:s:${sid}`);
+    return typeof raw === "string" ? unseal(deps.secret, raw) : null;
+  };
+  const save = async (sid, s) => void await run(redis, "SET", `sw:s:${sid}`, await seal(deps.secret, s), "EX", SESSION_SECONDS);
+  const origin = (req) => (deps.origin ?? new URL(req.url).origin).replace(/\/$/, "");
+  const cookie = (sid, secure, maxAge = SESSION_SECONDS) => `${COOKIE}=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
+  const tokenRequest = async (params) => {
+    const res = await f(`${AUTH}/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body: new URLSearchParams(params), signal: AbortSignal.timeout(1e4) });
+    if (!res.ok) throw new Unauthorized(`token ${res.status}`);
+    return await res.json();
+  };
+  const adopt = (s, t) => {
+    if (!t.access_token) throw new Unauthorized("no access token");
+    s.access = t.access_token;
+    s.refresh = t.refresh_token ?? s.refresh;
+    s.expiresAt = now() + (t.expires_in ?? 3600) * 1e3;
+  };
+  const freshToken = async (sid, s) => {
+    if (s.access && (s.expiresAt ?? 0) > now() + 6e4) return s.access;
+    if (!s.refresh || !s.clientId) throw new Unauthorized("not connected");
+    adopt(s, await tokenRequest({ grant_type: "refresh_token", refresh_token: s.refresh, client_id: s.clientId }));
+    await save(sid, s);
+    return s.access;
+  };
+  const post = (token, body, mcp) => f(FOOD, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...mcp ? { "Mcp-Session-Id": mcp } : {} },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(1e4)
+  });
+  const callTool = async (sid, s, token, tool, args) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!s.mcp) {
+        const init = await post(token, { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "aaj-kya", version: "1.0" } } });
+        if (init.status === 401) throw new Unauthorized("mcp 401");
+        if (!init.ok) throw new Error(`mcp init ${init.status}`);
+        s.mcp = init.headers.get("mcp-session-id") ?? "";
+        await post(token, { jsonrpc: "2.0", method: "notifications/initialized" }, s.mcp || void 0);
+        await save(sid, s);
+      }
+      const res = await post(token, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: tool, arguments: args } }, s.mcp || void 0);
+      if (res.status === 401) throw new Unauthorized("mcp 401");
+      if ((res.status === 400 || res.status === 404) && attempt === 0) {
+        s.mcp = void 0;
+        continue;
+      }
+      if (!res.ok) throw new Error(`mcp ${res.status}`);
+      const msg = parseMcp(await res.text(), res.headers.get("content-type") ?? "", 2);
+      const result = msg?.result;
+      let sc = result?.structuredContent;
+      if (!sc) try {
+        sc = JSON.parse(result?.content?.[0]?.text ?? "null");
+      } catch {
+      }
+      return sc?.data ?? sc ?? {};
+    }
+    throw new Error("mcp session");
+  };
+  const off = () => json3({ error: "not available" }, 404);
+  return {
+    "/api/swiggy/status": async (req) => {
+      if (!on) return json3({ enabled: false, connected: false });
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      return json3({ enabled: true, connected: !!s?.refresh });
+    },
+    "/api/swiggy/connect": async (req) => {
+      if (!on) return off();
+      const base = origin(req);
+      if (!/^https:\/\//.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) return json3({ error: "needs https or localhost" }, 400);
+      const redirectUri = `${base}/api/swiggy/callback`;
+      try {
+        const key = `sw:client:${redirectUri}`;
+        let clientId = await run(redis, "GET", key);
+        if (!clientId) {
+          const reg = await f(`${AUTH}/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ client_name: "Aaj Kya", redirect_uris: [redirectUri], grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "none", scope: "mcp:tools" }),
+            signal: AbortSignal.timeout(1e4)
+          });
+          if (!reg.ok) return json3({ error: "Swiggy refused the registration" }, 502);
+          clientId = (await reg.json()).client_id ?? null;
+          if (!clientId) return json3({ error: "no client id" }, 502);
+          await run(redis, "SET", key, clientId);
+        }
+        const sid = sidOf(req) ?? randomId();
+        const { verifier, challenge } = await pkce();
+        const state = randomId(18);
+        await save(sid, { clientId, verifier, state, redirectUri });
+        const url = new URL(`${AUTH}/authorize`);
+        for (const [k, v] of Object.entries({ response_type: "code", client_id: clientId, redirect_uri: redirectUri, scope: "mcp:tools", state, code_challenge: challenge, code_challenge_method: "S256" })) url.searchParams.set(k, v);
+        return new Response(null, { status: 302, headers: { Location: url.toString(), "Set-Cookie": cookie(sid, base.startsWith("https")), "Cache-Control": "no-store" } });
+      } catch {
+        return json3({ error: "could not reach Swiggy" }, 502);
+      }
+    },
+    "/api/swiggy/callback": async (req) => {
+      if (!on) return off();
+      const q = new URL(req.url).searchParams;
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      const home = (flag) => new Response(null, { status: 302, headers: { Location: `/?swiggy=${flag}`, "Cache-Control": "no-store" } });
+      if (q.get("error") || !sid || !s?.state || !s.verifier || !s.clientId || !s.redirectUri) return home("failed");
+      if (!sameSecret2(q.get("state") ?? "", s.state) || !q.get("code")) return home("failed");
+      try {
+        adopt(s, await tokenRequest({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: s.redirectUri, client_id: s.clientId, code_verifier: s.verifier }));
+        s.state = s.verifier = void 0;
+        await save(sid, s);
+        return home("connected");
+      } catch {
+        return home("failed");
+      }
+    },
+    "/api/swiggy/track": async (req) => {
+      if (!on) return off();
+      const sid = sidOf(req);
+      const s = sid ? await load(sid).catch(() => null) : null;
+      if (!sid || !s?.refresh) return json3({ error: "not connected" }, 401);
+      const bucket = `sw:rl:${sid}:${Math.floor(now() / 1e4)}`;
+      const [used] = await redis.pipeline([["INCR", bucket], ["EXPIRE", bucket, 30]]);
+      if (Number(used) > 4) return json3({ error: "slow down" }, 429);
+      const orderId = new URL(req.url).searchParams.get("orderId");
+      if (orderId !== null && !/^[A-Za-z0-9_-]{1,40}$/.test(orderId)) return json3({ error: "bad order id" }, 400);
+      try {
+        const token = await freshToken(sid, s);
+        if (orderId) {
+          const d2 = await callTool(sid, s, token, "get_food_delivery_status", { orderId });
+          return json3({ delivered: d2.delivered === true, cancelled: d2.cancelled === true, statusText: typeof d2.statusText === "string" ? d2.statusText.slice(0, 120) : null });
+        }
+        const d = await callTool(sid, s, token, "track_food_order", {});
+        const raw = Array.isArray(d.orders) ? d.orders : [];
+        const orders = raw.flatMap((o) => fromSwiggy(o) ?? []);
+        return json3({ orders, pollSeconds: pollSecondsFrom(raw[0]?.pollingDuration) });
+      } catch (e) {
+        if (e instanceof Unauthorized) {
+          await run(redis, "DEL", `sw:s:${sid}`);
+          return json3({ error: "reconnect" }, 401);
+        }
+        return json3({ error: "Swiggy did not answer" }, 502);
+      }
+    },
+    "/api/swiggy/disconnect": async (req) => {
+      if (!on) return off();
+      if (req.method !== "POST" || req.headers.get("x-requested-with") !== "aajkya") return json3({ error: "not allowed" }, 405);
+      const sid = sidOf(req);
+      if (sid) await run(redis, "DEL", `sw:s:${sid}`);
+      return json3({ ok: true }, 200, { "Set-Cookie": cookie("x".repeat(24), origin(req).startsWith("https"), 0) });
+    }
+  };
+}
+
 // server/routes.ts
 var bundledData = {
   placeIds: () => place_ids_default.places,
@@ -2987,7 +3422,13 @@ function createRoutes(data, env = process.env, kv = kvFromEnv(env), redis = defa
     validPlaces: new Set(places_default.places.map((p) => p.id)),
     adminToken: env.ADMIN_TOKEN || void 0
   });
-  return { "/api/photo": photo, "/api/social": social };
+  const swiggy = createSwiggyRoutes({
+    redis,
+    enabled: env.SWIGGY_LIVE === "1",
+    secret: env.SESSION_SECRET || (env.VERCEL ? "" : "local-dev-only-secret-change-me"),
+    origin: env.SITE_URL || void 0
+  });
+  return { "/api/photo": photo, "/api/social": social, ...swiggy };
 }
 var routes = createRoutes(bundledData);
 var photoHandler = routes["/api/photo"];
