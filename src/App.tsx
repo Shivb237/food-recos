@@ -223,13 +223,13 @@ export function App() {
           </main>
           <footer class="footer">
             <b>Aaj Kya · Manikonda edition · Curated by Shivang</b>
-            <span class="footlinks">
+            <nav class="footlinks" aria-label="About and privacy">
               <button class="linklike" type="button" onClick={() => navigate({ view: "about" })}>About</button>
               <button class="linklike" type="button" onClick={() => navigate({ view: "privacy" })}>Privacy</button>
               {tracker.swiggy.enabled && (tracker.swiggy.connected
                 ? <button class="linklike" type="button" onClick={() => void disconnectSwiggy()}>Swiggy connected. Disconnect</button>
                 : <button class="linklike" type="button" onClick={connectSwiggy}>Connect Swiggy to track orders</button>)}
-            </span>
+            </nav>
             <span>Independent guide. Not affiliated with Swiggy, Zomato or Google.</span>
             <span>Ratings are from Google Maps unless marked Swiggy. Prices from Google, Swiggy or EazyDiner, October 2026. They change, so check the app.</span>
             <span>Photos are from Google Maps contributors, shown with their credit, or are generated for places without one.</span>

@@ -25,7 +25,7 @@
   /* Radius scale. Nested shapes use calc(outer - padding) so the curves stay concentric. */
   --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px;
   /* Motion: only transform and opacity are animated. */
-  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1); --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1); /* a small settle, not a bounce */
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1); --ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* fast out, long settle; no overshoot */
   --t-fast: 120ms; --t-base: 220ms; --t-slow: 400ms; --t-hero: 700ms;
 }
 @media (prefers-color-scheme: dark) {
@@ -64,3 +64,12 @@ html { -webkit-tap-highlight-color: transparent; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+/* Fixed colours that mean the same thing in both themes: veg marks, rating chip, partner buttons, like, text over photos. */
+:root {
+  --veg: #0f8a3c; --nonveg: #8b3a12;
+  --rating: #17753f; --rating-mid: #8f5f00;
+  --swiggy: #fc8019; --on-swiggy: #1f1100; --zomato: #cb202d; --on-zomato: #fff;
+  --like: #e53958;
+  --on-photo: #fff; --on-photo-ink: #1f1a17; --on-photo-muted: #5c524b;
+}
