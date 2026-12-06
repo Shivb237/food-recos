@@ -37,20 +37,22 @@ From Vercel Analytics: visitors in the last 30 days, returning visitors, and the
 
 Apply through the developer form linked from <https://mcp.swiggy.com/builders/access/>. The form asks for the items below (as listed in the Builders docs).
 
-- **Integration name:** Manikonda Picks (live ideas module)
-- **Organisation:** **[personal project of Shivang Bhatnagar, or your company name if you have one]**
+- **Integration name:** Aaj Kya
+- **Organisation:** **[individual developer, Shivang Bhatnagar, or your company name]**
 - **Use case (paste):**
-  > Manikonda Picks is a curated, human-recommended food guide for residents of Manikonda, Hyderabad. A trusted curator picks around 47 places and tags each with price band, veg labels, the meals it suits and whether it is a lighter option. We want signed-in users to connect their own Swiggy account so the guide can show which of the curated places are open and delivering to their address right now, with delivery time and menu price, and hand them to Swiggy to order. We do not re-rank Swiggy's catalogue; we only filter to a curated list. Version 1 is read-only (search and menus). We will show "Powered by Swiggy" with the logo wherever Swiggy data appears.
+  > Aaj Kya is a small, private food guide for friends and neighbours around Manikonda, Hyderabad, curated by a person. A visitor can optionally "Connect Swiggy" (Swiggy's own sign-in) so the site can show the live status of their current order, read-only, with "Powered by Swiggy" beside it. Ordering always happens in the Swiggy app. We never place, change or cancel an order, and never use cart, coupon, payment or address-edit tools. It is a personal project shared with friends, not a public product.
+- **Architecture (paste):**
+  > Static Preact site and serverless functions on Vercel (Mumbai). Sign-in uses Swiggy's OAuth 2.1 flow with PKCE and dynamic client registration; the redirect is `https://[final domain]/api/swiggy/callback`. Tokens are encrypted (AES-GCM) before storage in Upstash Redis, keyed by a random HttpOnly, Secure cookie; the browser never sees a token. The server calls an allowlist of read-only tools (`track_food_order`, `get_food_delivery_status`, and, if approved, `get_addresses`, `get_food_orders`, `search_restaurants`); anything else is refused in code and by a test. Calls are limited to 4 per 10 seconds per session, and polling pauses when the tab is hidden.
 - **Real users today:** **[numbers from Vercel Analytics]**, friends and neighbours in Manikonda, mostly on phones.
-- **Redirect URIs:** `https://[your final domain]/api/swiggy/callback` (HTTPS, exact match). Use `http://localhost:5173/api/swiggy/callback` for development.
-- **Static egress IP ranges:** **[decision needed, see section 6]**
-- **Security contact:** **[your email or a security@ address]**
+- **Redirect URIs:** `https://[final domain]/api/swiggy/callback` (HTTPS, exact match). Development: `http://localhost:5173/api/swiggy/callback`.
+- **Static egress IP ranges:** **[decision needed: Vercel functions have no fixed outbound IP. Ask Swiggy if a gateway or Vercel's static IPs are required for a personal tool]**
+- **Security contact:** **[your email]**
 - **Data handling and privacy declaration (paste):**
-  > We act as a processor for Swiggy account sessions. We store only an encrypted refresh token per user and a salted hash of the user id, never the phone number or address. We store no order data in version 1. We do not use Swiggy data for analytics, advertising or model training. Users can disconnect at any time, which deletes their token. Data is processed in India. Contact for deletion requests: **[email]**.
-- **Environments:** local development now; staging and production on Vercel (Mumbai region).
-- **Traffic plan:** under **[N]** connected users in the first three months, each making a few reads per session, no polling except order tracking (not in version 1).
-- **MCP terms acknowledgement:** read the ground rules on the access page; tick after you have read them.
-- **Demo video:** the recording from step 3 (strongly recommended by the docs).
+  > We store only an encrypted sign-in token per user (up to 30 days) and nothing else from Swiggy: no orders, addresses, names or phone numbers. We read only the user's current order status. We do not use Swiggy data for analytics, advertising or model training. Users disconnect from the page footer, which deletes the token immediately. Data is processed in India. Deletion requests: **[email]**. Our curated list also holds a small snapshot of Swiggy-sourced restaurant details (thumbnail links and ratings), shown with "Swiggy" credit; we will remove these if you prefer (see question 5).
+- **Environments:** local development, and a private production deployment on Vercel (Mumbai).
+- **Traffic plan:** under **[N]** connected users, a few reads per session, order status polled every 30 seconds only while an order is active.
+- **MCP terms acknowledgement:** tick after reading the ground rules.
+- **Demo video:** the recording from step 3.
 
 ### Demo video outline (60 to 90 seconds)
 1. Open the app on a phone; show "For dinner" with the curated row and the light and budget filters.
@@ -60,17 +62,17 @@ Apply through the developer form linked from <https://mcp.swiggy.com/builders/ac
 
 ## 4. Email to builders@swiggy.in (send with the application)
 
-> Subject: Builders Club application: Manikonda Picks, questions before integration
+> Subject: Builders Club application: Aaj Kya, questions before integration
 >
 > Hello Swiggy Builders team,
 >
-> I have applied to the Builders Club for Manikonda Picks, a curated food guide for Manikonda, Hyderabad (food-recos.vercel.app). Before we build, could you help with these questions?
+> I have applied to the Builders Club for Aaj Kya, a private food guide for friends in Manikonda, Hyderabad (food-recos.vercel.app). Before we build, could you help with these questions?
 >
 > 1. Is there a fee, commission or revenue share for integrations?
 > 2. Can a website (not an AI chat client) use the MCP servers, and how do guest coordinate-based calls authenticate?
 > 3. Is production access still invite-only, and is a staging environment available to individual developers?
 > 4. What are the current cart cap, supported payment methods, and cancellation path for API orders? Is an idempotency key planned?
-> 5. May we store restaurant metadata and menu prices beyond a session, to show freshness and to keep our price bands up to date?
+> 5. We hold a small snapshot of Swiggy-sourced restaurant details (thumbnail links, ratings, "delivers here" flags, menu prices) for about 47 places, shown with credit. May we keep this, or should we remove it? Is a vercel.app address acceptable for a private tool?
 > 6. Is filtering Swiggy results to a curator's list, and ordering that list by our own criteria, allowed? What counts as "manipulating ranking systems"?
 > 7. Can we show Zomato or other outbound links on the same screen as the Swiggy-powered module?
 >
@@ -83,7 +85,7 @@ Apply through the developer form linked from <https://mcp.swiggy.com/builders/ac
 
 - *Personal-use access* (to test with your own account): use the access form linked from the README at <https://github.com/Zomato/mcp-server-manifest>. This is only for testing, not for the public app.
 - *Integration discussion* (the real ask): send a short message through the contact route named in the README:
-  > Hello Zomato team, I run Manikonda Picks, a curated, human-recommended food guide for Manikonda, Hyderabad, with Zomato links on every card. We would like to discuss showing live availability from your platform in a read-only way, with attribution, if third-party integrations become possible. Could you tell us whether there is a partner route and what you would need to see? **[your numbers and link]**
+  > Hello Zomato team, I run Aaj Kya, a curated, human-recommended food guide for Manikonda, Hyderabad, with Zomato links on every card. We would like to discuss showing live availability from your platform in a read-only way, with attribution, if third-party integrations become possible. Could you tell us whether there is a partner route and what you would need to see? **[your numbers and link]**
 
 Expect no or "not yet". Keep the Zomato buttons as plain outbound links meanwhile.
 

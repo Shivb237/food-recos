@@ -5,7 +5,7 @@ import { formatCount, parseCount } from "../lib/rank";
 export function RatingChip({ rating }: { rating: Rating }) {
   const n = parseCount(rating.count);
   return (
-    <span class={`rchip ${rating.value < 4 ? "mid" : ""}`} title={`${rating.source}, ${rating.count} ratings`}>
+    <span class={`rchip ${rating.value < 4 ? "mid" : ""}`} title={`${rating.source}, ${rating.count} ratings`} aria-label={`Rated ${rating.value.toFixed(1)} on ${rating.source}, ${rating.count} ratings`}>
       {rating.value.toFixed(1)} ★{n != null && <span class="rcount"> {formatCount(n)}</span>}
     </span>
   );
